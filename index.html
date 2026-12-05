@@ -1258,6 +1258,219 @@ body.patient-mode .delete-program { display: none !important; }
 .notif-push-test:disabled { opacity: .5; cursor: not-allowed; }
 .notif-push-note { font-size: 0.72rem; color: #b45309; }
 .push-always-badge { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; color: #1a7a3e; background: #e6f6ec; border: 1px solid #a5d6a7; border-radius: 30px; padding: 5px 12px; white-space: nowrap; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   СЪОБЩЕНИЯ — пощенска кутия (.mbox-*)
+   Отделен префикс от стария плъзгащ панел (.messages-panel / .msg-item),
+   за да не си пречат двата интерфейса.
+   ═══════════════════════════════════════════════════════════════════════ */
+.msg-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* ── Обвивка: папки вляво + съдържание вдясно ── */
+.mbox { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 18px; align-items: start; }
+.mbox-side { background: #fff; border: 1px solid #e3ebf4; border-radius: 14px; padding: 10px 8px; box-shadow: 0 2px 10px rgba(11,43,79,0.03); }
+.mbox-side-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #8aa0b8; padding: 8px 10px 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mbox-side-title button { border: 0; background: transparent; color: #1e4a78; cursor: pointer; font-size: 0.78rem; padding: 2px 4px; border-radius: 6px; }
+.mbox-side-title button:hover { background: #eaf2fb; }
+.mbox-folder { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; font-size: 0.86rem; font-weight: 600; color: #33475f; text-align: left; transition: background 0.15s; }
+.mbox-folder > i { width: 16px; text-align: center; color: #7f95b0; font-size: 0.85rem; flex: 0 0 auto; }
+.mbox-folder:hover { background: #f3f8ff; }
+.mbox-folder.active { background: #e8f1fb; color: #0b2b4f; }
+.mbox-folder.active > i { color: #1e4a78; }
+.mbox-folder .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbox-folder .cnt { flex: 0 0 auto; font-size: 0.71rem; font-weight: 700; color: #7f95b0; background: #eef3f9; border-radius: 20px; padding: 1px 7px; min-width: 22px; text-align: center; }
+.mbox-folder.active .cnt { background: #1e4a78; color: #fff; }
+.mbox-folder .cnt.hot { background: #d97706; color: #fff; }
+.mbox-folder .del-folder { opacity: 0; border: 0; background: transparent; color: #b22234; cursor: pointer; padding: 0 3px; font-size: 0.75rem; }
+.mbox-folder:hover .del-folder { opacity: 1; }
+
+/* ── Лента с инструменти ── */
+.mbox-panel { background: #fff; border: 1px solid #e3ebf4; border-radius: 14px; box-shadow: 0 2px 10px rgba(11,43,79,0.03); overflow: hidden; }
+.mbox-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #eef3f9; flex-wrap: wrap; }
+.mbox-search { position: relative; flex: 1 1 200px; min-width: 150px; }
+.mbox-search i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #8aa0b8; font-size: 0.82rem; }
+.mbox-search input { width: 100%; padding: 0.5rem 0.7rem 0.5rem 32px; border: 1px solid #dbe6f1; border-radius: 30px; font-size: 0.84rem; color: #0b2b4f; background: #f8fbfe; outline: none; }
+.mbox-search input:focus { border-color: #1e4a78; background: #fff; box-shadow: 0 0 0 3px rgba(30,74,120,0.1); }
+.mbox-select { padding: 0.5rem 0.7rem; border: 1px solid #dbe6f1; border-radius: 30px; font-size: 0.82rem; color: #0b2b4f; background: #f8fbfe; outline: none; max-width: 190px; }
+.mbox-tool-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.5rem 0.9rem; border: 1px solid #dbe6f1; border-radius: 30px; background: #fff; color: #33475f; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.mbox-tool-btn:hover { background: #f3f8ff; border-color: #1e4a78; color: #0b2b4f; }
+.mbox-tool-btn.active { background: #e8f1fb; border-color: #1e4a78; color: #0b2b4f; }
+.mbox-menu-wrap { position: relative; }
+.mbox-menu { position: absolute; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #e3ebf4; border-radius: 12px; box-shadow: 0 12px 30px rgba(11,43,79,0.14); padding: 6px; min-width: 190px; z-index: 40; display: none; }
+.mbox-menu.open { display: block; }
+.mbox-menu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; border: 0; background: transparent; border-radius: 8px; font-size: 0.84rem; font-weight: 500; color: #33475f; cursor: pointer; text-align: left; }
+.mbox-menu button:hover { background: #f3f8ff; color: #0b2b4f; }
+.mbox-menu button i { width: 15px; text-align: center; color: #7f95b0; }
+.mbox-menu button.danger { color: #b22234; }
+.mbox-menu button.danger i { color: #b22234; }
+.mbox-menu .sep { height: 1px; background: #eef3f9; margin: 5px 4px; }
+
+/* ── Таблица ── */
+.mbox-scroll { overflow-x: auto; }
+/* table-layout: fixed + colgroup — иначе дългите имена/теми избутват колоната
+   „Дата" извън панела и тя става невидима. С фиксирано разпределение всяка
+   клетка се реже с многоточие. */
+.mbox-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 560px; }
+.mbox-table th { text-align: left; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: #8aa0b8; font-weight: 700; padding: 11px 10px; border-bottom: 1px solid #e3ebf4; white-space: nowrap; background: #fbfdff; overflow: hidden; text-overflow: ellipsis; }
+.mbox-table th.c { text-align: center; }
+.mbox-table td { padding: 12px 10px; border-bottom: 1px solid #f1f6fb; font-size: 0.86rem; color: #33475f; vertical-align: middle; overflow: hidden; }
+.mbox-table td.c { text-align: center; }
+.mbox-row { cursor: pointer; }
+.mbox-row:hover td { background: #f8fbff; }
+.mbox-row.unread td { background: #fffdf5; }
+.mbox-row.flagged td:first-child { box-shadow: inset 3px 0 0 #d97706; }
+.mbox-author { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mbox-av { width: 28px; height: 28px; border-radius: 50%; background: #1e4a78; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 700; flex: 0 0 auto; }
+.mbox-av.pat { background: #1a7a3e; }
+.mbox-author .nm { font-weight: 600; color: #0b2b4f; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbox-subj { font-weight: 600; color: #0b2b4f; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mbox-row.unread .mbox-subj { font-weight: 700; }
+.mbox-subj .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+.mbox-flag { color: #d97706; font-size: 0.8rem; flex: 0 0 auto; }
+.mbox-lock { color: #8aa0b8; font-size: 0.76rem; flex: 0 0 auto; }
+.mbox-last { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5a7a9a; }
+.mbox-parts { display: flex; align-items: center; gap: 4px; overflow: hidden; }
+.mbox-parts .pn { display: inline-block; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; background: #eef3f9; border-radius: 20px; padding: 2px 6px; font-size: 0.7rem; color: #4c6a89; }
+.mbox-parts .more { font-size: 0.72rem; color: #8aa0b8; font-weight: 700; flex: 0 0 auto; }
+.mbox-date { display: block; white-space: nowrap; font-size: 0.78rem; color: #7f95b0; }
+.mbox-time { display: block; white-space: nowrap; font-size: 0.71rem; color: #a9bdd2; }
+.mbox-cbx { width: 16px; height: 16px; accent-color: #1e4a78; cursor: pointer; }
+
+.mbox-empty { padding: 3rem 1rem; text-align: center; color: #8aa0b8; font-size: 0.9rem; }
+.mbox-empty i { display: block; font-size: 2rem; margin-bottom: 10px; color: #cfddee; }
+
+/* ── Композер ── */
+.mbox-compose { background: #fff; border: 1px solid #e3ebf4; border-radius: 14px; box-shadow: 0 2px 10px rgba(11,43,79,0.03); overflow: hidden; }
+.mbox-cmp-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #eef3f9; }
+.mbox-cmp-lbl { flex: 0 0 84px; font-size: 0.8rem; font-weight: 700; color: #8aa0b8; padding-top: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.mbox-cmp-field { flex: 1 1 auto; min-width: 0; }
+.mbox-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border: 1px solid #dbe6f1; border-radius: 10px; padding: 5px 7px; background: #f8fbfe; min-height: 40px; }
+.mbox-chips.focus { border-color: #1e4a78; background: #fff; box-shadow: 0 0 0 3px rgba(30,74,120,0.1); }
+.mbox-chips input { flex: 1 1 130px; min-width: 110px; border: 0; background: transparent; outline: none; font-size: 0.86rem; color: #0b2b4f; padding: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: #e8f1fb; color: #0b2b4f; border-radius: 30px; padding: 4px 6px 4px 10px; font-size: 0.8rem; font-weight: 600; max-width: 100%; }
+.chip .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+.chip button { border: 0; background: transparent; color: #6d8aa8; cursor: pointer; padding: 0 2px; font-size: 0.75rem; line-height: 1; }
+.chip button:hover { color: #b22234; }
+.chip.pat { background: #e6f6ec; }
+.mbox-suggest { position: relative; }
+.mbox-suggest-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1px solid #e3ebf4; border-radius: 10px; box-shadow: 0 12px 28px rgba(11,43,79,0.14); max-height: 230px; overflow-y: auto; z-index: 30; display: none; }
+.mbox-suggest-list.open { display: block; }
+.mbox-suggest-list button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; background: transparent; text-align: left; font-size: 0.85rem; color: #33475f; cursor: pointer; }
+.mbox-suggest-list button:hover, .mbox-suggest-list button.hl { background: #f3f8ff; }
+.mbox-suggest-list .typ { margin-left: auto; font-size: 0.7rem; color: #8aa0b8; }
+.mbox-input { width: 100%; border: 1px solid #dbe6f1; border-radius: 10px; padding: 9px 11px; font-size: 0.88rem; color: #0b2b4f; background: #f8fbfe; outline: none; font-family: inherit; }
+.mbox-input:focus { border-color: #1e4a78; background: #fff; box-shadow: 0 0 0 3px rgba(30,74,120,0.1); }
+
+/* Превключватели „Забрани отговори / Скрий участници / Червена“ */
+.mbox-toggles { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-bottom: 1px solid #eef3f9; background: #fbfdff; }
+.mbox-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; }
+.mbox-toggle-lbl { font-size: 0.85rem; font-weight: 600; color: #33475f; display: flex; align-items: center; gap: 8px; }
+.mbox-toggle-lbl i { color: #8aa0b8; width: 15px; text-align: center; font-size: 0.82rem; }
+.mbox-toggle-lbl small { display: block; font-weight: 400; font-size: 0.74rem; color: #8aa0b8; margin-top: 2px; }
+.pill-group { display: inline-flex; border: 1px solid #dbe6f1; border-radius: 30px; overflow: hidden; flex: 0 0 auto; }
+.pill-group button { border: 0; background: #fff; color: #8aa0b8; font-size: 0.74rem; font-weight: 700; padding: 5px 14px; cursor: pointer; letter-spacing: 0.03em; }
+.pill-group button.on { background: #1e4a78; color: #fff; }
+.pill-group button.on.no { background: #8aa0b8; }
+.pill-group button.on.red { background: #b22234; }
+
+/* Редактор */
+.mbox-editor-wrap { border-bottom: 1px solid #eef3f9; }
+.mbox-ed-tools { display: flex; align-items: center; gap: 2px; padding: 7px 12px; border-bottom: 1px solid #f1f6fb; flex-wrap: wrap; }
+.mbox-ed-tools button { border: 0; background: transparent; color: #4c6a89; width: 30px; height: 28px; border-radius: 7px; cursor: pointer; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; }
+.mbox-ed-tools button:hover { background: #eaf2fb; color: #0b2b4f; }
+.mbox-ed-tools .sep { width: 1px; height: 18px; background: #e3ebf4; margin: 0 5px; }
+.mbox-ed-tools input[type="color"] { width: 26px; height: 24px; border: 1px solid #dbe6f1; border-radius: 6px; padding: 0; background: #fff; cursor: pointer; }
+.mbox-editor { min-height: 230px; max-height: 46vh; overflow-y: auto; padding: 14px 16px; font-size: 0.9rem; line-height: 1.55; color: #0b2b4f; outline: none; }
+.mbox-editor:empty:before { content: attr(data-ph); color: #a9bdd2; }
+.mbox-editor a { color: #1e4a78; }
+.mbox-counter { padding: 7px 14px 0; font-size: 0.73rem; color: #8aa0b8; }
+.mbox-counter.warn { color: #b45309; }
+.mbox-counter.over { color: #b22234; font-weight: 700; }
+.mbox-cmp-foot { display: flex; align-items: center; gap: 8px; padding: 12px 14px; flex-wrap: wrap; }
+.mbox-cmp-foot .spacer { flex: 1 1 auto; }
+.mbox-icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #dbe6f1; background: #fff; color: #4c6a89; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.mbox-icon-btn:hover { background: #f3f8ff; border-color: #1e4a78; color: #0b2b4f; }
+
+/* ── Дискусия (thread) ── */
+.mbox-thread { background: #fff; border: 1px solid #e3ebf4; border-radius: 14px; box-shadow: 0 2px 10px rgba(11,43,79,0.03); overflow: hidden; }
+.mbox-th-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #eef3f9; flex-wrap: wrap; }
+.mbox-th-head .spacer { flex: 1 1 auto; }
+.mbox-th-title { padding: 16px 18px 6px; }
+.mbox-th-title h2 { font-size: 1.15rem; font-weight: 600; color: #0b2b4f; line-height: 1.3; }
+.mbox-th-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 7px; font-size: 0.77rem; color: #8aa0b8; }
+.mbox-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; border-radius: 20px; padding: 3px 10px; background: #eef3f9; color: #4c6a89; }
+.mbox-badge.red { background: #fdeaea; color: #b22234; }
+.mbox-badge.lock { background: #fff5e6; color: #b45309; }
+.mbox-th-body { padding: 10px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.bubble { display: flex; gap: 10px; }
+.bubble .av { width: 34px; height: 34px; border-radius: 50%; background: #1e4a78; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; flex: 0 0 auto; }
+.bubble.pat .av { background: #1a7a3e; }
+.bubble .body { flex: 1 1 auto; min-width: 0; }
+.bubble .meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 5px; }
+.bubble .meta .who { font-weight: 700; color: #0b2b4f; font-size: 0.85rem; }
+.bubble .meta .when { font-size: 0.72rem; color: #8aa0b8; display: inline-flex; align-items: center; gap: 4px; }
+.bubble .text { background: #f6faff; border: 1px solid #e8f1fb; border-radius: 12px; border-top-left-radius: 3px; padding: 11px 14px; font-size: 0.88rem; line-height: 1.55; color: #22384f; overflow-wrap: anywhere; }
+.bubble.mine .text { background: #eef6ff; border-color: #d8e8fa; }
+.bubble .text p { margin: 0 0 8px; }
+.bubble .text p:last-child { margin-bottom: 0; }
+.bubble .text ul, .bubble .text ol { margin: 0 0 8px 20px; }
+.bubble .text a { color: #1e4a78; }
+
+.mbox-notice { display: flex; align-items: center; gap: 9px; background: #fff8ec; border: 1px solid #f3ddb4; color: #8a5a10; border-radius: 10px; padding: 10px 13px; font-size: 0.83rem; font-weight: 600; }
+.mbox-notice i { color: #b45309; }
+
+.mbox-participants { border-top: 1px solid #eef3f9; padding: 14px 18px 18px; }
+.mbox-participants h3 { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8aa0b8; font-weight: 700; margin-bottom: 10px; }
+.mbox-part { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid #f6fafd; font-size: 0.86rem; }
+.mbox-part:last-child { border-bottom: 0; }
+.mbox-part .av { width: 26px; height: 26px; border-radius: 50%; background: #1e4a78; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 700; flex: 0 0 auto; }
+.mbox-part.pat .av { background: #1a7a3e; }
+.mbox-part .nm { flex: 1 1 auto; color: #0b2b4f; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbox-part .role { font-size: 0.72rem; color: #8aa0b8; }
+.mbox-part .hide-btn { border: 0; background: transparent; color: #b22234; font-size: 0.75rem; cursor: pointer; padding: 2px 5px; border-radius: 6px; }
+.mbox-part .hide-btn:hover { background: #fff5f5; }
+
+.mbox-reply { border-top: 1px solid #eef3f9; padding: 12px 18px 16px; background: #fbfdff; }
+.mbox-reply textarea { width: 100%; min-height: 84px; max-height: 220px; border: 1px solid #dbe6f1; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; font-family: inherit; color: #0b2b4f; background: #fff; outline: none; resize: vertical; }
+.mbox-reply textarea:focus { border-color: #1e4a78; box-shadow: 0 0 0 3px rgba(30,74,120,0.1); }
+.mbox-reply-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.mbox-reply-foot .spacer { flex: 1 1 auto; }
+
+/* ── Адаптив ── */
+@media (max-width: 1024px) {
+  .mbox { grid-template-columns: 190px minmax(0, 1fr); gap: 12px; }
+  .mbox-subj .txt { max-width: 220px; }
+}
+@media (max-width: 800px) {
+  .mbox { grid-template-columns: minmax(0, 1fr); }
+  .mbox-side { position: static; display: block; padding: 8px; border-radius: 12px; }
+  .mbox-side > #mboxFolders { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .mbox-side-title { display: none; }
+  .mbox-folder { flex: 0 0 auto; width: auto; padding: 8px 12px; border-radius: 30px; background: #f4f8fd; }
+  .mbox-folder .nm { overflow: visible; }
+  .mbox-folder .cnt { margin-left: 2px; }
+  .mbox-table { min-width: 0; }
+  .mbox-table thead { display: none; }
+  .mbox-table, .mbox-table tbody, .mbox-table tr, .mbox-table td { display: block; width: 100%; }
+  .mbox-row { border: 1px solid #e8f0f8; border-radius: 12px; margin-bottom: 8px; padding: 10px 12px; position: relative; background: #fff; }
+  .mbox-row td { border: 0; padding: 0; overflow: visible; }
+  .mbox-row td.c { display: none; }
+  .mbox-row td.td-author { margin-bottom: 6px; padding-right: 78px; }
+  .mbox-row td.td-date { position: absolute; top: 12px; right: 12px; width: auto; text-align: right; }
+  .mbox-row td.td-date .mbox-date { font-size: 0.72rem; }
+  .mbox-subj .txt { white-space: normal; }
+  .mbox-row td.td-last { margin-top: 6px; color: #5a7a9a; }
+  .mbox-row td.td-last .mbox-last { display: inline; }
+  .mbox-row td.td-last::before { content: 'Последен: '; color: #a9bdd2; font-size: 0.74rem; }
+  .mbox-row td.td-parts { margin-top: 7px; }
+  .mbox-cmp-lbl { flex: 0 0 62px; font-size: 0.72rem; }
+  .mbox-editor { min-height: 180px; }
+  .mbox-th-title { padding: 12px 14px 4px; }
+  .mbox-th-body { padding: 8px 14px 14px; }
+  .mbox-participants, .mbox-reply { padding-left: 14px; padding-right: 14px; }
+  .mbox-toolbar { padding: 9px 10px; }
+  .mbox-select { max-width: 100%; flex: 1 1 140px; }
+}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute;">
@@ -1345,6 +1558,7 @@ body.patient-mode .delete-program { display: none !important; }
 <nav class="nav">
 <button class="nav-item" data-module="dashboard"><i class="fas fa-chart-pie"></i><span>Табло</span></button>
 <button class="nav-item" data-module="stats"><i class="fas fa-chart-line"></i><span>Статистика</span></button>
+<button class="nav-item" data-module="messages"><i class="fas fa-envelope"></i><span>Съобщения</span></button>
 <button class="nav-item" data-module="patients"><i class="fas fa-users"></i><span>Пациенти</span></button>
 <button class="nav-item" data-module="dossier"><i class="fas fa-folder-open"></i><span>Досиета</span></button>
 <button class="nav-item" data-module="schedule"><i class="fas fa-calendar-alt"></i><span>График</span></button>
@@ -1527,6 +1741,16 @@ body.patient-mode .delete-program { display: none !important; }
 <div class="stats-split" id="statsRatingStats"></div>
 <div id="statsReviewsList"></div>
 </div>
+</section>
+
+<section id="module-messages" class="module">
+<div class="module-header">
+<h1><i class="fas fa-envelope"></i> Съобщения</h1>
+<div class="msg-head-actions">
+<button class="btn btn-primary" id="msgNewBtn"><i class="fas fa-plus"></i> Ново съобщение</button>
+</div>
+</div>
+<div id="msgModuleRoot"></div>
 </section>
 
 <section id="module-patients" class="module">
@@ -2433,6 +2657,7 @@ body.patient-mode .delete-program { display: none !important; }
 <div class="mobile-more-grid" id="mobileMoreGrid">
 <button class="mobile-more-item" data-more-nav="dossier"><i class="fas fa-folder-open"></i><span>Досиета</span></button>
 <button class="mobile-more-item" data-more-nav="stats"><i class="fas fa-chart-line"></i><span>Статистика</span></button>
+<button class="mobile-more-item" data-more-nav="messages"><i class="fas fa-envelope"></i><span>Съобщения</span></button>
 <button class="mobile-more-item" data-more-nav="substitutions"><i class="fas fa-user-friends"></i><span>Замествания</span></button>
 <button class="mobile-more-item" data-more-nav="tests"><i class="fas fa-clipboard-check"></i><span>Тестове</span></button>
 <button class="mobile-more-item" data-more-nav="inventory"><i class="fas fa-boxes"></i><span>Инвентар</span></button>
@@ -2451,48 +2676,8 @@ body.patient-mode .delete-program { display: none !important; }
 </div>
 </div>
 
-<div class="messages-panel" id="messagesPanel">
-<div class="messages-header">
-<h2><i class="fas fa-envelope"></i> Съобщения</h2>
-<button class="messages-close" id="messagesClose"><i class="fas fa-times"></i></button>
-</div>
-<div class="messages-tabs">
-<button class="msg-tab active" data-msg-tab="inbox"><i class="fas fa-inbox"></i> Входящи</button>
-<button class="msg-tab" data-msg-tab="sent"><i class="fas fa-paper-plane"></i> Изпратени</button>
-<button class="msg-tab" data-msg-tab="new"><i class="fas fa-pen"></i> Ново</button>
-</div>
-<div class="msg-pane active" data-msg-pane="inbox"><div class="messages-list" id="inboxList"></div></div>
-<div class="msg-pane" data-msg-pane="sent"><div class="messages-list" id="sentList"></div></div>
-<div class="msg-pane" data-msg-pane="new">
-<div class="messages-list" style="flex: 1; display:flex; flex-direction:column;">
-<h4 style="font-size:1rem; color:#0b2b4f; margin-bottom:1rem; display:flex; align-items:center; gap:8px;"><i class="fas fa-pen"></i> Ново съобщение</h4>
-<div class="msg-compose" style="border-top:none; padding:0; flex:1;">
-<label style="font-size:0.85rem; color:#5a7a9a; font-weight:600; margin-bottom:4px; display:block;">До (получател) *</label>
-<select id="msgRecipient" required><option value="">-- избери получател --</option></select>
-<label style="font-size:0.85rem; color:#5a7a9a; font-weight:600; margin-bottom:4px; display:block; margin-top:10px;">Относно (опционално)</label>
-<input type="text" id="msgSubject" placeholder="напр. Относно Иван Петров">
-<label style="font-size:0.85rem; color:#5a7a9a; font-weight:600; margin-bottom:4px; display:block; margin-top:10px;">Съобщение *</label>
-<textarea id="msgText" placeholder="Напишете вашето съобщение..." style="min-height:150px;" required></textarea>
-<div class="msg-compose-actions" style="margin-top:1rem;">
-<button class="btn-outline btn" id="msgClearBtn"><i class="fas fa-times"></i> Изчисти</button>
-<button class="btn" id="msgSendBtn"><i class="fas fa-paper-plane"></i> Изпрати</button>
-</div>
-</div>
-</div>
-</div>
-<div class="chat-view" id="chatView">
-<div class="chat-header">
-<button id="chatBackBtn"><i class="fas fa-arrow-left"></i></button>
-<div class="chat-with" id="chatWithName">---</div>
-<button class="chat-delete-btn" id="chatDeleteBtn"><i class="fas fa-trash-alt"></i> Изтрий</button>
-</div>
-<div class="chat-body" id="chatBody"></div>
-<div class="chat-input-area">
-<input type="text" id="chatInput" placeholder="Напишете съобщение...">
-<button class="chat-send-btn" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
-</div>
-</div>
-</div>
+<!-- Старият плъзгащ панел „Съобщения" е премахнат — заменен от пълноценния
+     модул „Съобщения" (#module-messages) с папки, дискусии и настройки. -->
 
 <div class="notif-panel" id="notifPanel">
 <div class="notif-header">
@@ -2926,6 +3111,8 @@ let dossiers = {};
 let clinicSettings = { name: 'PhysioBook', sub: 'Медицински център' };
 let services = {}, procedureTemplates = {}, categories = {}, templates = {};
 let messages = {};
+let messageThreads = {};
+let messageFolders = {};
 let notifications = {};
 let testResults = {};
 // Тестове, създадени от екипа (за разлика от вградените TESTS_DEFINITIONS).
@@ -2967,7 +3154,7 @@ let vacations = {};
 let workingHours = {};
 let currentDossierId = null;
 
-const DEFAULT_MODULES = { dashboard: true, stats: true, patients: true, dossier: true, schedule: true, substitutions: true, procedures: true, tests: true, inventory: true, vouchers: true, exercises: true, documentation: true, pricing: true, settings: true, portal: true };
+const DEFAULT_MODULES = { dashboard: true, stats: true, messages: true, patients: true, dossier: true, schedule: true, substitutions: true, procedures: true, tests: true, inventory: true, vouchers: true, exercises: true, documentation: true, pricing: true, settings: true, portal: true };
 
 function getEnabledModules() {
   // Изтекъл (или още нестартирал) абонамент изключва ВСИЧКИ модули, независимо
@@ -3231,6 +3418,7 @@ const navItems = document.querySelectorAll('.nav-item');
 const modules = {
   dashboard: document.getElementById('module-dashboard'),
   stats: document.getElementById('module-stats'),
+  messages: document.getElementById('module-messages'),
   patients: document.getElementById('module-patients'),
   dossier: document.getElementById('module-dossier'),
   schedule: document.getElementById('module-schedule'),
@@ -3695,7 +3883,7 @@ async function switchClinic(newClinicId) {
   if (foundPatient) { currentPatient = foundPatient; currentUser = { id: foundPatient.id, name: foundPatient.name, roles: ['Пациент'], username: foundPatient.username, phone: foundPatient.phone }; sessionStorage.setItem('currentPatientId', foundPatient.id); sessionStorage.removeItem('currentUserId'); }
   else { currentUser = foundUser; currentPatient = null; sessionStorage.setItem('currentUserId', foundUser.id); sessionStorage.removeItem('currentPatientId'); }
   patients={}; procedures={}; users={}; appointments={}; pricing={}; tasks={}; exercises={}; programs={}; sessionNotes={}; soapNotes={}; documents={}; shortExercises={}; dossiers={}; reviews={};
-  services={}; procedureTemplates={}; categories={}; templates={}; messages={}; notifications={}; testResults={}; customTests={}; inventory={}; inventoryMovements={}; vouchers={}; substitutions={};
+  services={}; procedureTemplates={}; categories={}; templates={}; messages={}; messageThreads={}; messageFolders={}; notifications={}; testResults={}; customTests={}; inventory={}; inventoryMovements={}; vouchers={}; substitutions={};
   clinicSettings = { name: activeClinic?.name || 'PhysioBook', sub: 'Медицински център' };
   $('headerAvatar').textContent = getUserInitials(currentUser.name); $('headerUserName').textContent = currentUser.name;
   applyPermissions(); applyClinicHeader(); applyModuleVisibility(); renderClinicSwitcher(); startDataListeners();
@@ -3903,7 +4091,7 @@ function startDataListeners() {
     if (typeof updateMobileAptBadge === 'function') updateMobileAptBadge();
   }));
   unsubscribers.push(onValue(ref(db, `${base}/procedures`), (s) => { procedures = s.val() || {}; renderProcedures(); if (patientProfileModule.classList.contains('active') && window.currentProfilePatientId) openPatientProfile(window.currentProfilePatientId); if (currentPatient) renderPortal(); if (currentUser && !currentPatient) renderDashboard(); }));
-  unsubscribers.push(onValue(ref(db, `${base}/users`), (snapshot) => { users = snapshot.val() || {}; renderUsers(); renderPortalKineziSelect(); renderMessageRecipients(); renderScheduleKineziFilter(); renderPatientsKineziFilter(); renderPatientKineziCheckboxes(); renderAptKineziSelect(); renderBlockedKineziSelect(); renderVacationKineziSelect(); renderWorkingHoursKineziSelect(); renderSubKineziSelect(); if (typeof renderStatsKineziOptions === 'function') renderStatsKineziOptions(); if (currentUser && !currentPatient) renderDashboard(); }));
+  unsubscribers.push(onValue(ref(db, `${base}/users`), (snapshot) => { users = snapshot.val() || {}; renderUsers(); renderPortalKineziSelect(); if (typeof msgOnData === 'function') msgOnData(); renderScheduleKineziFilter(); renderPatientsKineziFilter(); renderPatientKineziCheckboxes(); renderAptKineziSelect(); renderBlockedKineziSelect(); renderVacationKineziSelect(); renderWorkingHoursKineziSelect(); renderSubKineziSelect(); if (typeof renderStatsKineziOptions === 'function') renderStatsKineziOptions(); if (currentUser && !currentPatient) renderDashboard(); }));
   unsubscribers.push(onValue(ref(db, `${base}/appointments`), (s) => { appointments = s.val() || {}; renderSchedule(); renderPatients(); if (currentPatient) renderPortal(); if (currentUser && !currentPatient) renderDashboard(); if (typeof updateMobileAptBadge === 'function') updateMobileAptBadge(); }));
   unsubscribers.push(onValue(ref(db, `${base}/pricing`), (s) => { pricing = s.val() || {}; renderPricing(); renderDaySummary(); if (currentPatient) renderPortal(); if (currentUser && !currentPatient) renderDashboard(); }));
   unsubscribers.push(onValue(ref(db, `${base}/tasks`), (s) => { tasks = s.val() || {}; if (currentUser && !currentPatient) renderDashboard(); }));
@@ -3918,7 +4106,12 @@ function startDataListeners() {
     if (currentUser && !currentPatient && modules.stats && modules.stats.classList.contains('active')) renderStats();
   }));
   unsubscribers.push(onValue(ref(db, `${base}/documents`), (s) => { documents = s.val() || {}; renderDocuments(); }));
-  unsubscribers.push(onValue(ref(db, `${base}/messages`), (s) => { messages = s.val() || {}; renderInbox(); renderSent(); updateMessagesBadge(); if (currentChatUserId) renderChat(); }));
+  // Старият възел `messages` (единични съобщения от предишния плъзгащ панел) вече
+  // не се чете — новият модул работи с `messageThreads` / `messageFolders`.
+  // Данните в `messages` остават в базата непокътнати (без загуба), просто не се
+  // показват в новия интерфейс.
+  unsubscribers.push(onValue(ref(db, `${base}/messageThreads`), (s) => { messageThreads = s.val() || {}; msgOnData(); }));
+  unsubscribers.push(onValue(ref(db, `${base}/messageFolders`), (s) => { messageFolders = s.val() || {}; msgOnData(); }));
   unsubscribers.push(onValue(ref(db, `${base}/notifications`), (s) => { notifications = s.val() || {}; renderNotifications(); updateNotificationsBadge(); }));
   if (currentUser && !currentPatient) {
     unsubscribers.push(onValue(ref(db, `${base}/users/${currentUser.id}/pushEnabled`), (s) => {
@@ -6061,7 +6254,7 @@ document.addEventListener('click', async (e) => { const b = e.target.closest('.p
 function renderPatientExercises() { if (!currentPatient) return; const myId = currentPatient.id; const myProgs = Object.entries(programs).map(([id, p]) => ({ id, ...p })).filter(p => p.patientId === myId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); const myShortEx = Object.entries(shortExercises).map(([id, ex]) => ({ id, ...ex })).filter(ex => ex.patientId === myId).sort((a, b) => (a.number || 0) - (b.number || 0)); let html = ''; if (myProgs.length > 0) { html += `<div class="portal-section" style="background: linear-gradient(135deg, #e8f5e9 0%, #f0f9f1 100%); border: 2px solid #a5d6a7;"><h3 style="color:#1a7a3e; font-size:1.3rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:10px;"><i class="fas fa-home"></i> Моите домашни програми</h3>`; myProgs.forEach(prog => { let exList = []; if (prog.exercises && Array.isArray(prog.exercises)) { exList = prog.exercises.map(item => { if (item.name) return { name: item.name, reps: item.reps || '', sets: item.sets || 0 }; if (item.type === 'short') { const ex = shortExercises[item.id]; return ex ? { name: ex.name, reps: ex.reps || '', sets: 0 } : null; } else { const ex = exercises[item.id]; return ex ? { name: ex.name, reps: ex.reps || '', sets: ex.sets || 0 } : null; } }).filter(Boolean); } html += `<div class="home-program-card" style="margin-bottom:1rem;"><div class="home-program-header"><div class="title-block"><div class="home-icon"><i class="fas fa-dumbbell"></i></div><div><h3>${escapeHtml(prog.title)}</h3><div class="meta">${exList.length} упражнения · ${formatDate(toDateStr(new Date(prog.createdAt)))}</div></div></div></div>${prog.notes ? `<div style="background:#fff;padding:0.8rem 1rem;border-radius:12px;border-left:3px solid #1a7a3e;margin-bottom:1rem;color:#5a7a9a;font-size:0.9rem;">${escapeHtml(prog.notes)}</div>` : ''}<div class="home-program-exercises">${exList.map((ex, i) => `<div class="home-exercise-item"><div class="num">${i + 1}</div><div class="info"><div class="name">${escapeHtml(ex.name)}</div><div class="meta">${ex.reps ? 'Повторения: ' + escapeHtml(ex.reps) : ''}${ex.sets ? ' · Серии: ' + ex.sets : ''}</div></div></div>`).join('')}</div></div>`; }); html += `</div>`; } if (myShortEx.length > 0) { html += `<div class="portal-section" style="background: linear-gradient(135deg, #e8f0fe 0%, #f0f7ff 100%); border: 2px solid #a5c8f0;"><h3 style="color:#1e4a78; font-size:1.3rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:10px;"><i class="fas fa-list-ul"></i> Моите упражнения</h3><div class="home-program-exercises">`; myShortEx.forEach(ex => { html += `<div class="home-exercise-item" style="border-left-color:#1e4a78;"><div class="num" style="background:#1e4a78;">${ex.number || '•'}</div><div class="info"><div class="name">${escapeHtml(ex.name)}</div><div class="meta">${ex.reps ? 'Повторения: ' + escapeHtml(ex.reps) : ''}${ex.description ? ' · ' + escapeHtml(ex.description) : ''}</div></div></div>`; }); html += `</div></div>`; } const container = $('patientHomePrograms'); if (container) container.innerHTML = html; }
 
 // ==================== NOTIFICATIONS ====================
-$('headerNotifBtn').addEventListener('click', () => { $('notifPanel').classList.toggle('open'); $('messagesPanel').classList.remove('open'); });
+$('headerNotifBtn').addEventListener('click', () => { $('notifPanel').classList.toggle('open'); });
 $('notifClose').addEventListener('click', () => { $('notifPanel').classList.remove('open'); });
 function updateNotificationsBadge() { if (!currentUser) return; const myId = currentUser.id; const unread = Object.values(notifications).filter(n => n.userId === myId && !n.read).length; if (unread > 0) { $('notificationsBadge').textContent = unread; $('notificationsBadge').style.display = 'flex'; } else { $('notificationsBadge').style.display = 'none'; } }
 function renderNotifications() {
@@ -6081,64 +6274,8 @@ $('notifMarkAllBtn').addEventListener('click', async () => { if (!currentUser) r
 $('notifClearAllBtn').addEventListener('click', async () => { if (!currentUser) return; if (!confirm('Да изтрия ли всички известия?')) return; const myId = currentUser.id; const updates = {}; Object.entries(notifications).forEach(([id, n]) => { if (n.userId === myId) updates[`notifications/${id}`] = null; }); if (Object.keys(updates).length === 0) { showToast('Няма известия.','info'); return; } try { await update(clinicRef(), updates); showToast('Всички са изтрити.','success'); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } });
 
 // ==================== MESSAGES ====================
-$('headerMessagesBtn').addEventListener('click', () => { $('messagesPanel').classList.toggle('open'); $('notifPanel').classList.remove('open'); });
-$('messagesClose').addEventListener('click', () => { $('messagesPanel').classList.remove('open'); $('chatView').classList.remove('active'); });
-document.querySelectorAll('.msg-tab').forEach(tab=>{ tab.addEventListener('click', ()=>{ const t = tab.dataset.msgTab; document.querySelectorAll('.msg-tab').forEach(x=>x.classList.toggle('active', x===tab)); document.querySelectorAll('.msg-pane').forEach(p=>p.classList.toggle('active', p.dataset.msgPane === t)); $('chatView').classList.remove('active'); currentChatUserId = null; }); });
-function updateMessagesBadge() { if (!currentUser) return; const myId = currentUser.id; const unread = Object.values(messages).filter(m => m.to === myId && !m.read).length; if (unread > 0) { $('messagesBadge').textContent = unread; $('messagesBadge').style.display = 'flex'; } else { $('messagesBadge').style.display = 'none'; } }
-function renderMessageRecipients() { const sel = $('msgRecipient'); if (!sel) return; const staff = Object.entries(users).filter(([id]) => !currentUser || id !== currentUser.id).map(([id, u]) => ({ id, name: u.name, type: 'staff' })); const pats = getPatientsForUser().filter(p => !p.archived).map(p => ({ id: p.id, name: p.name, type: 'patient' })); const cur = sel.value; sel.innerHTML = '<option value="">-- избери получател --</option>'; if (staff.length > 0) { const g = document.createElement('optgroup'); g.label = 'Служители'; staff.forEach(s => { const o = document.createElement('option'); o.value = 'staff:' + s.id; o.textContent = s.name; g.appendChild(o); }); sel.appendChild(g); } if (pats.length > 0) { const g = document.createElement('optgroup'); g.label = 'Пациенти'; pats.forEach(p => { const o = document.createElement('option'); o.value = 'patient:' + p.id; o.textContent = p.name; g.appendChild(o); }); sel.appendChild(g); } if (cur) sel.value = cur; }
-function getRecipientInfo(value) { if (!value) return null; const [type, id] = value.split(':'); if (type === 'staff' && users[id]) return { id, name: users[id].name, type: 'staff' }; if (type === 'patient' && patients[id]) return { id, name: patients[id].name, type: 'patient' }; return null; }
-function renderInbox() {
-  if (!currentUser) return;
-  const myId = currentUser.id;
-  const inbox = Object.entries(messages).map(([id, m]) => ({ id, ...m })).filter(m => m.to === myId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  if (inbox.length === 0) { $('inboxList').innerHTML = `<div class="msg-empty"><i class="fas fa-inbox"></i>Нямате входящи съобщения</div>`; return; }
-  $('inboxList').innerHTML = inbox.map(m => {
-    const isFromAdmin = m.from === 'physiobook_admin' || m.fromType === 'admin';
-    let senderName, senderAvatarClass, senderAvatarHtml;
-    if (isFromAdmin) { senderName = 'PhysioBook Admin'; senderAvatarClass = 'background:linear-gradient(135deg, #6b3fa0, #8b5fbf);'; senderAvatarHtml = '<i class="fas fa-shield-alt" style="font-size:0.75rem;"></i>'; }
-    else { const sender = m.fromType === 'staff' ? users[m.from] : patients[m.from]; senderName = sender ? sender.name : 'Неизвестен'; senderAvatarClass = ''; senderAvatarHtml = getUserInitials(senderName); }
-    const priority = m.priority || 'normal';
-    const priorityBadge = priority === 'urgent' ? '<span style="background:#b22234; color:#fff; font-size:0.65rem; font-weight:700; padding:2px 6px; border-radius:6px; margin-left:6px;">🚨 СПЕШНО</span>' : priority === 'important' ? '<span style="background:#d97706; color:#fff; font-size:0.65rem; font-weight:700; padding:2px 6px; border-radius:6px; margin-left:6px;">⚠️ ВАЖНО</span>' : '';
-    const adminBadge = isFromAdmin ? '<span style="background:#f9f5ff; color:#6b3fa0; font-size:0.65rem; font-weight:700; padding:2px 6px; border-radius:6px; margin-left:6px; border:1px solid #c4b5fd;"><i class="fas fa-shield-alt"></i> ADMIN</span>' : '';
-    return `<div class="msg-item ${!m.read ? 'unread' : ''} ${isFromAdmin ? 'from-admin' : ''}" data-msg-id="${m.id}" data-from-id="${m.from}" data-from-type="${m.fromType}"><button class="msg-item-delete" data-msg-id="${m.id}" title="Изтрий"><i class="fas fa-times"></i></button><div class="msg-item-header"><div class="msg-item-sender"><div class="msg-avatar" style="${senderAvatarClass}">${senderAvatarHtml}</div>${escapeHtml(senderName)}${adminBadge}${priorityBadge}${!m.read ? '<span class="msg-item-new-badge">НОВО</span>' : ''}</div><div class="msg-item-time">${formatTimestamp(m.createdAt)}</div></div>${m.subject ? `<div style="font-weight:600; color:#1e4a78; font-size:0.85rem; margin-bottom:3px;">${escapeHtml(m.subject)}</div>` : ''}<div class="msg-item-preview">${escapeHtml(m.text)}</div></div>`;
-  }).join('');
-}
-function renderSent() { if (!currentUser) return; const myId = currentUser.id; const sent = Object.entries(messages).map(([id, m]) => ({ id, ...m })).filter(m => m.from === myId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (sent.length === 0) { $('sentList').innerHTML = `<div class="msg-empty"><i class="fas fa-paper-plane"></i>Нямате изпратени съобщения</div>`; return; } $('sentList').innerHTML = sent.map(m => { const recipient = m.toType === 'staff' ? users[m.to] : patients[m.to]; const recipientName = recipient ? recipient.name : 'Неизвестен'; return `<div class="msg-item" data-msg-id="${m.id}" data-to-id="${m.to}" data-to-type="${m.toType}"><button class="msg-item-delete" data-msg-id="${m.id}" title="Изтрий"><i class="fas fa-times"></i></button><div class="msg-item-header"><div class="msg-item-sender"><div class="msg-avatar" style="background:#1a7a3e;">${getUserInitials(recipientName)}</div>До: ${escapeHtml(recipientName)}</div><div class="msg-item-time">${formatTimestamp(m.createdAt)}</div></div>${m.subject ? `<div style="font-weight:600; color:#1e4a78; font-size:0.85rem; margin-bottom:3px;">${escapeHtml(m.subject)}</div>` : ''}<div class="msg-item-preview">${escapeHtml(m.text)}</div></div>`; }).join(''); }
-$('inboxList').addEventListener('click', async (e) => { const delBtn = e.target.closest('.msg-item-delete'); if (delBtn) { e.stopPropagation(); const id = delBtn.dataset.msgId; if (!confirm('Изтрий?')) return; try { await remove(clinicRef(`messages/${id}`)); showToast('Изтрито.','success'); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } return; } const item = e.target.closest('.msg-item'); if (!item) return; const fromId = item.dataset.fromId; const fromType = item.dataset.fromType; const myId = currentUser.id; const updates = {}; Object.entries(messages).forEach(([id, m]) => { if (m.to === myId && m.from === fromId && !m.read) updates[`messages/${id}/read`] = true; }); if (Object.keys(updates).length > 0) { try { await update(clinicRef(), updates); } catch(err) { console.error(err); } } openChat(fromId, fromType); });
-$('sentList').addEventListener('click', async (e) => { const delBtn = e.target.closest('.msg-item-delete'); if (delBtn) { e.stopPropagation(); const id = delBtn.dataset.msgId; if (!confirm('Изтрий?')) return; try { await remove(clinicRef(`messages/${id}`)); showToast('Изтрито.','success'); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } return; } const item = e.target.closest('.msg-item'); if (!item) return; openChat(item.dataset.toId, item.dataset.toType); });
-function openChat(userId, userType) {
-  currentChatUserId = { id: userId, type: userType };
-  const isAdmin = userId === 'physiobook_admin' || userType === 'admin';
-  const name = isAdmin ? 'PhysioBook Admin' : (userType === 'staff' ? (users[userId]?.name || '---') : (patients[userId]?.name || '---'));
-  const subtitle = isAdmin ? '<small style="color:#6b3fa0; background:#f9f5ff; padding:2px 8px; border-radius:8px; border:1px solid #c4b5fd;"><i class="fas fa-shield-alt"></i> Официално съобщение</small>' : `<small>${userType === 'staff' ? '(служител)' : '(пациент)'}</small>`;
-  $('chatWithName').innerHTML = `${escapeHtml(name)} ${subtitle}`;
-  $('chatView').classList.add('active');
-  document.querySelectorAll('.msg-pane').forEach(p => p.classList.remove('active'));
-  renderChat();
-  setTimeout(() => $('chatInput').focus(), 100);
-}
-function renderChat() {
-  if (!currentChatUserId || !currentUser) return;
-  const myId = currentUser.id;
-  const otherId = currentChatUserId.id;
-  const chatMsgs = Object.entries(messages).map(([id, m]) => ({ id, ...m })).filter(m => (m.from === myId && m.to === otherId) || (m.from === otherId && m.to === myId)).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-  if (chatMsgs.length === 0) { $('chatBody').innerHTML = `<div class="msg-empty"><i class="fas fa-comments"></i>Все още няма съобщения. Започнете разговор!</div>`; return; }
-  $('chatBody').innerHTML = chatMsgs.map(m => {
-    const isMine = m.from === myId;
-    const isFromAdmin = m.from === 'physiobook_admin' || m.fromType === 'admin';
-    const bubbleClass = isMine ? 'mine' : (isFromAdmin ? 'theirs from-admin' : 'theirs');
-    return `<div class="chat-bubble ${bubbleClass}" data-msg-id="${m.id}">${isMine ? `<button class="bubble-delete" data-msg-id="${m.id}" title="Изтрий"><i class="fas fa-times"></i></button>` : ''}${!isMine ? `<div class="bubble-sender">${escapeHtml(isFromAdmin ? '🛡️ PhysioBook Admin' : (m.fromType === 'staff' ? (users[m.from]?.name || '') : (patients[m.from]?.name || '')))}</div>` : ''}${m.subject ? `<div style="font-weight:700; font-size:0.78rem; opacity:0.9; margin-bottom:3px;"><i class="fas fa-tag"></i> ${escapeHtml(m.subject)}</div>` : ''}${escapeHtml(m.text)}<span class="bubble-time">${formatTimeShort(m.createdAt)}</span></div>`;
-  }).join('');
-  setTimeout(() => { $('chatBody').scrollTop = $('chatBody').scrollHeight; }, 50);
-}
-$('chatBody').addEventListener('click', async (e) => { const delBtn = e.target.closest('.bubble-delete'); if (delBtn) { e.stopPropagation(); if (!confirm('Изтрий това съобщение?')) return; try { await remove(clinicRef(`messages/${delBtn.dataset.msgId}`)); showToast('Изтрито.', 'success'); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } } });
-$('chatBackBtn').addEventListener('click', () => { $('chatView').classList.remove('active'); currentChatUserId = null; document.querySelectorAll('.msg-pane').forEach(p => p.classList.toggle('active', p.dataset.msgPane === 'inbox')); document.querySelectorAll('.msg-tab').forEach(t => t.classList.toggle('active', t.dataset.msgTab === 'inbox')); });
-$('chatDeleteBtn').addEventListener('click', async () => { if (!currentChatUserId || !currentUser) return; if (!confirm('Изтрий ЦЯЛАТА кореспонденция с този потребител?')) return; const myId = currentUser.id; const otherId = currentChatUserId.id; const updates = {}; Object.entries(messages).forEach(([id, m]) => { if ((m.from === myId && m.to === otherId) || (m.from === otherId && m.to === myId)) updates[`messages/${id}`] = null; }); if (Object.keys(updates).length === 0) { showToast('Няма съобщения.', 'info'); return; } try { await update(clinicRef(), updates); showToast('Кореспонденцията е изтрита.', 'success'); $('chatView').classList.remove('active'); currentChatUserId = null; } catch(err) { showToast('Грешка: ' + err.message, 'error'); } });
-$('chatSendBtn').addEventListener('click', sendChatMessage);
-$('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
-async function sendChatMessage() { if (!currentChatUserId || !currentUser) return; const text = $('chatInput').value.trim(); if (!text) return; $('chatSendBtn').disabled = true; try { const myType = isPatient(currentUser) ? 'patient' : 'staff'; await set(push(clinicRef('messages')), { from: currentUser.id, fromType: myType, to: currentChatUserId.id, toType: currentChatUserId.type, subject: '', text, read: false, createdAt: Date.now() }); $('chatInput').value = ''; await createNotification(currentChatUserId.id, '💬 Ново съобщение', `${currentUser.name}: ${text.slice(0, 60)}${text.length > 60 ? '...' : ''}`, 'message'); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } finally { $('chatSendBtn').disabled = false; } }
-$('msgSendBtn').addEventListener('click', async () => { const recipientVal = $('msgRecipient').value; const recipient = getRecipientInfo(recipientVal); const subject = $('msgSubject').value.trim(); const text = $('msgText').value.trim(); if (!recipient) { showToast('Изберете получател.', 'error'); return; } if (!text) { showToast('Въведете съобщение.', 'error'); return; } $('msgSendBtn').disabled = true; try { const myType = isPatient(currentUser) ? 'patient' : 'staff'; await set(push(clinicRef('messages')), { from: currentUser.id, fromType: myType, to: recipient.id, toType: recipient.type, subject, text, read: false, createdAt: Date.now() }); await createNotification(recipient.id, '💬 Ново съобщение', `${currentUser.name}: ${text.slice(0, 60)}${text.length > 60 ? '...' : ''}`, 'message'); showToast('Изпратено.', 'success'); $('msgSubject').value = ''; $('msgText').value = ''; $('msgRecipient').value = ''; document.querySelectorAll('.msg-tab').forEach(t => t.classList.toggle('active', t.dataset.msgTab === 'sent')); document.querySelectorAll('.msg-pane').forEach(p => p.classList.toggle('active', p.dataset.msgPane === 'sent')); } catch(err) { showToast('Грешка: ' + err.message, 'error'); } finally { $('msgSendBtn').disabled = false; } });
-$('msgClearBtn').addEventListener('click', () => { $('msgSubject').value = ''; $('msgText').value = ''; $('msgRecipient').value = ''; });
+// Иконата в хедъра отваря пълноценния модул „Съобщения" (виж renderMessagesModule).
+$('headerMessagesBtn').addEventListener('click', () => { $('notifPanel').classList.remove('open'); goToModule('messages'); });
 
 // ==================== MOBILE BOTTOM NAV ====================
 const mobileNavBtns = document.querySelectorAll('.mobile-nav-btn');
@@ -6168,6 +6305,7 @@ function goToModule(targetModule) {
     modules[targetModule].classList.add('active');
     if (targetModule === 'dashboard') renderDashboard();
     if (targetModule === 'stats') renderStats();
+    else if (targetModule === 'messages') renderMessagesModule();
     // Модулът винаги отваря списъка — формата се показва само при поискване.
     else if (targetModule === 'patients') { renderPatients(); showPatientPane('list'); }
     else if (targetModule === 'dossier') { renderDossierPatientDropdown(); renderDossierList(); }
@@ -6187,7 +6325,7 @@ function goToModule(targetModule) {
   scrollContentTop();
 }
 function updateMobileNavActive(targetModule) {
-  const moreModules = ['dossier','substitutions','tests','inventory','vouchers','exercises','documentation','pricing','settings','portal'];
+  const moreModules = ['dossier','substitutions','tests','inventory','vouchers','exercises','documentation','pricing','settings','portal','messages'];
   const isMore = moreModules.includes(targetModule);
   mobileNavBtns.forEach(btn => { const nav = btn.dataset.mobileNav; if (nav === 'more') btn.classList.toggle('active', isMore); else btn.classList.toggle('active', nav === targetModule); });
   mobileMoreGrid.querySelectorAll('.mobile-more-item').forEach(item => { item.classList.toggle('active', item.dataset.moreNav === targetModule); });
@@ -6201,8 +6339,10 @@ mobileNavBtns.forEach(btn => {
 });
 mobileMoreGrid.querySelectorAll('.mobile-more-item').forEach(item => { item.addEventListener('click', () => { const target = item.dataset.moreNav; mobileMoreSheet.classList.remove('open'); goToModule(target); }); });
 mobileMoreSheet.addEventListener('click', (e) => { if (e.target === mobileMoreSheet) mobileMoreSheet.classList.remove('open'); });
-document.getElementById('mobileMessagesBtn')?.addEventListener('click', () => { mobileMoreSheet.classList.remove('open'); $('messagesPanel').classList.add('open'); $('notifPanel').classList.remove('open'); });
-document.getElementById('mobileNotifBtn')?.addEventListener('click', () => { mobileMoreSheet.classList.remove('open'); $('notifPanel').classList.add('open'); $('messagesPanel').classList.remove('open'); });
+document.getElementById('mobileMessagesBtn')?.addEventListener('click', () => { mobileMoreSheet.classList.remove('open'); $('notifPanel').classList.remove('open'); goToModule('messages'); });
+// Бутонът „Ново съобщение" в заглавната част на модула „Съобщения".
+document.getElementById('msgNewBtn')?.addEventListener('click', () => { goToModule('messages'); msgOpenCompose(); });
+document.getElementById('mobileNotifBtn')?.addEventListener('click', () => { mobileMoreSheet.classList.remove('open'); $('notifPanel').classList.add('open'); });
 document.getElementById('mobileLogoutBtn')?.addEventListener('click', () => { mobileMoreSheet.classList.remove('open'); doLogout(); });
 
 // Пациентите имат достъп само до „Моят портал" и „Упражнения".
@@ -6277,7 +6417,7 @@ const PACKAGES_DEF = {
   max: { name: 'Максимален', price: 120, color: 'max', icon: 'fa-crown', desc: 'Пълен набор от функции', modules: ['dashboard', 'stats', 'patients', 'schedule', 'procedures', 'tests', 'vouchers', 'dossier', 'inventory', 'exercises', 'documentation', 'pricing'] }
 };
 const PACKAGE_ORDER = ['start', 'basic', 'max'];
-const MODULE_NAMES = { dashboard: 'Табло', stats: 'Статистика', patients: 'Пациенти', dossier: 'Досиета', schedule: 'График', substitutions: 'Замествания', procedures: 'Процедури', tests: 'Тестове и скали', inventory: 'Инвентар', vouchers: 'Ваучери', exercises: 'Упражнения', documentation: 'Документация', pricing: 'Ценоразпис', settings: 'Настройки', portal: 'Портал' };
+const MODULE_NAMES = { dashboard: 'Табло', stats: 'Статистика', messages: 'Съобщения', patients: 'Пациенти', dossier: 'Досиета', schedule: 'График', substitutions: 'Замествания', procedures: 'Процедури', tests: 'Тестове и скали', inventory: 'Инвентар', vouchers: 'Ваучери', exercises: 'Упражнения', documentation: 'Документация', pricing: 'Ценоразпис', settings: 'Настройки', portal: 'Портал' };
 
 function renderSubscriptionPane() {
   const container = $('subscriptionContent');
@@ -6306,6 +6446,1003 @@ async function requestUpgrade(requestedPackageId) {
   if (!requestedPkg) { showToast('Невалиден пакет.', 'error'); return; }
   if (!confirm(`Сигурни ли сте, че искате да заявите надграждане до Пакет "${requestedPkg.name}" (${requestedPkg.price} €/год)?`)) return;
   try { await set(push(ref(db, 'upgradeRequests')), { clinicId: activeClinicId, clinicName: activeClinic?.name || 'Клиника', clinicPhone: activeClinic?.phone || '', currentPackage: currentPkgId, requestedPackage: requestedPackageId, requestedBy: currentUser.id, requestedByName: currentUser.name, status: 'pending', createdAt: Date.now() }); showToast('Заявката е изпратена! Нашият екип ще се свърже с вас.', 'success'); setTimeout(renderSubscriptionPane, 500); } catch(err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+// ==================== СЪОБЩЕНИЯ (пощенска кутия) ====================
+// Модел в Realtime Database:
+//   messageThreads/{tid} = {
+//     subject, createdBy, createdAt, lastAt, lastUserId,
+//     locked (създателят забранява отговорите), hideParticipants, red, deleted,
+//     participants: { uid: { name, type:'staff'|'patient', role:'creator'|'member',
+//                           joinedAt, lastReadAt, archived, important, folderId } },
+//     messages: { mid: { userId, name, type, body (HTML), createdAt } }
+//   }
+//   messageFolders/{fid} = { name, createdBy, createdAt }
+// ⚠️ RTDB update() замества всеки възел, чиято стойност е обект → всички
+//    многоточкови записи тук минават през ПЛОСКИ ключове с наклонени черти.
+const MSG_MAX_CHARS = 15000;
+const msgUI = {
+  view: 'inbox',            // inbox | compose | thread
+  folder: 'inbox',          // inbox | archive | important | folder:<id>
+  search: '',
+  userFilter: '',
+  filters: { unread: false, flagged: false, locked: false },
+  threadId: null,
+  selected: new Set(),
+  compose: null,
+  replyDraft: '',
+  shellBuilt: false,
+  participantsOpen: false
+};
+
+function msgMe() {
+  if (!currentUser) return null;
+  return { id: currentUser.id, name: currentUser.name || currentUser.username || 'Потребител', type: isPatient(currentUser) ? 'patient' : 'staff' };
+}
+
+function msgRecipients() {
+  const me = msgMe(); if (!me) return [];
+  const out = [];
+  const seen = new Set([me.id]);
+  Object.entries(users || {}).forEach(([id, u]) => {
+    if (!u || seen.has(id)) return;
+    seen.add(id);
+    out.push({ id, name: u.name || u.username || 'Без име', type: 'staff' });
+  });
+  Object.entries(patients || {}).forEach(([id, p]) => {
+    if (!p || seen.has(id)) return;
+    seen.add(id);
+    out.push({ id, name: p.name || 'Без име', type: 'patient' });
+  });
+  return out.sort((a, b) => a.name.localeCompare(b.name, 'bg'));
+}
+
+function msgThreadsForMe() {
+  const me = msgMe(); if (!me) return [];
+  return Object.entries(messageThreads || {})
+    .map(([id, t]) => Object.assign({ id }, t))
+    .filter(t => t && !t.deleted && t.participants && t.participants[me.id])
+    .sort((a, b) => (b.lastAt || b.createdAt || 0) - (a.lastAt || a.createdAt || 0));
+}
+
+function msgMsgs(t) {
+  return Object.entries((t && t.messages) || {})
+    .map(([id, m]) => Object.assign({ id }, m))
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+}
+
+function msgUnread(t) {
+  const me = msgMe(); if (!me) return 0;
+  const p = ((t && t.participants) || {})[me.id] || {};
+  const since = p.lastReadAt || 0;
+  return msgMsgs(t).filter(m => m.userId !== me.id && (m.createdAt || 0) > since).length;
+}
+
+function msgIsCreator(t) {
+  const me = msgMe(); if (!me) return false;
+  const p = ((t && t.participants) || {})[me.id];
+  return !!(t && (t.createdBy === me.id || (p && p.role === 'creator')));
+}
+
+function msgCanReply(t) { return !(t && t.locked) || msgIsCreator(t); }
+
+function msgPlain(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return d.textContent || '';
+}
+
+function msgSanitize(html) {
+  const allowed = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, P: 1, BR: 1, DIV: 1, SPAN: 1, UL: 1, OL: 1, LI: 1, A: 1, H1: 1, H2: 1, H3: 1, BLOCKQUOTE: 1, FONT: 1 };
+  const doc = new DOMParser().parseFromString('<div id="msgSanRoot">' + (html || '') + '</div>', 'text/html');
+  const rootEl = doc.getElementById('msgSanRoot');
+  if (!rootEl) return '';
+  let guard = 0;
+  while (guard++ < 25) {
+    const bad = Array.prototype.slice.call(rootEl.querySelectorAll('*')).filter(el => !allowed[el.tagName]);
+    if (!bad.length) break;
+    bad.forEach(el => {
+      const frag = doc.createDocumentFragment();
+      while (el.firstChild) frag.appendChild(el.firstChild);
+      el.replaceWith(frag);
+    });
+  }
+  Array.prototype.slice.call(rootEl.querySelectorAll('*')).forEach(el => {
+    Array.prototype.slice.call(el.attributes).forEach(a => {
+      const n = a.name.toLowerCase();
+      const keep = (el.tagName === 'A' && n === 'href' && /^(https?:|mailto:)/i.test(a.value || '')) ||
+                   (n === 'style' && /^color\s*:/i.test((a.value || '').trim())) ||
+                   (n === 'color');
+      if (!keep) el.removeAttribute(a.name);
+    });
+    if (el.tagName === 'A') { el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer'); }
+  });
+  return rootEl.innerHTML;
+}
+
+function msgFolderKey() { return msgUI.folder; }
+
+function msgCounts(me) {
+  const c = { inbox: 0, archive: 0, important: 0, unread: 0, folders: {} };
+  msgThreadsForMe().forEach(t => {
+    const p = (t.participants || {})[me.id] || {};
+    if (p.archived) c.archive++;
+    else if (p.folderId) c.folders[p.folderId] = (c.folders[p.folderId] || 0) + 1;
+    else c.inbox++;
+    if (p.important || t.red) c.important++;
+    if (msgUnread(t) > 0) c.unread++;
+  });
+  return c;
+}
+
+function msgVisibleThreads(me) {
+  let list = msgThreadsForMe().filter(t => {
+    const p = (t.participants || {})[me.id] || {};
+    const f = msgUI.folder;
+    if (f === 'inbox') return !p.archived && !p.folderId;
+    if (f === 'archive') return !!p.archived;
+    if (f === 'important') return !!(p.important || t.red);
+    if (f.indexOf('folder:') === 0) return p.folderId === f.slice(7);
+    return true;
+  });
+  if (msgUI.userFilter) list = list.filter(t => (t.participants || {})[msgUI.userFilter]);
+  if (msgUI.filters.unread) list = list.filter(t => msgUnread(t) > 0);
+  if (msgUI.filters.flagged) list = list.filter(t => { const p = (t.participants || {})[me.id] || {}; return p.important || t.red; });
+  if (msgUI.filters.locked) list = list.filter(t => !!t.locked);
+  const q = (msgUI.search || '').trim().toLowerCase();
+  if (q) {
+    list = list.filter(t => {
+      if ((t.subject || '').toLowerCase().indexOf(q) >= 0) return true;
+      const names = Object.values(t.participants || {}).map(p => (p.name || '').toLowerCase()).join(' ');
+      if (names.indexOf(q) >= 0) return true;
+      return msgMsgs(t).some(m => msgPlain(m.body).toLowerCase().indexOf(q) >= 0);
+    });
+  }
+  return list;
+}
+
+function msgSyncHeader() {
+  const b = $('msgNewBtn');
+  if (b) b.style.display = msgUI.view === 'inbox' ? '' : 'none';
+}
+
+// ── Рендер на входа ─────────────────────────────────────────────────────
+function renderMessagesModule() {
+  if (!msgMe()) return;
+  msgSyncHeader();
+  if (msgUI.view === 'compose') return msgRenderCompose();
+  if (msgUI.view === 'thread') return msgRenderThread();
+  msgRenderInbox();
+}
+
+function msgOnData() {
+  if (!msgMe()) return;
+  msgUpdateBadge();
+  if (!document.getElementById('msgModuleRoot')) return;
+  // Докато модулът не е отварян, не пипаме DOM-а — стига ни броячът в хедъра.
+  const mod = modules.messages;
+  const active = mod && mod.classList.contains('active');
+  if (!active && !msgUI.shellBuilt) return;
+  if (msgUI.view === 'inbox') msgRenderInbox();
+  else if (msgUI.view === 'thread') msgRenderThread();
+}
+
+function msgRenderInbox(force) {
+  const root = $('msgModuleRoot'); if (!root) return;
+  const me = msgMe(); if (!me) return;
+  msgSyncHeader();
+  if (!msgUI.shellBuilt || force) {
+    root.innerHTML = msgInboxShellHtml(me);
+    msgBindInboxShell();
+    msgUI.shellBuilt = true;
+  }
+  msgRefreshInbox();
+}
+
+function msgInboxShellHtml(me) {
+  const recips = msgRecipients();
+  const opts = recips.map(r => `<option value="${escapeHtml(r.id)}"${msgUI.userFilter === r.id ? ' selected' : ''}>${escapeHtml(r.name)}${r.type === 'patient' ? ' (пациент)' : ''}</option>`).join('');
+  return `<div class="mbox">
+  <aside class="mbox-side">
+    <div class="mbox-side-title"><span>Папки</span><button type="button" data-mbox="new-folder" title="Нова папка"><i class="fas fa-plus"></i></button></div>
+    <div id="mboxFolders"></div>
+  </aside>
+  <div class="mbox-panel">
+    <div class="mbox-toolbar">
+      <div class="mbox-search"><i class="fas fa-search"></i><input type="search" id="mboxSearch" placeholder="Търсене в съобщенията" value="${escapeHtml(msgUI.search)}"></div>
+      <select class="mbox-select" id="mboxUserFilter"><option value="">Изберете потребител</option>${opts}</select>
+      <div class="mbox-menu-wrap">
+        <button class="mbox-tool-btn" type="button" data-mbox="filters"><i class="fas fa-filter"></i> Филтри</button>
+        <div class="mbox-menu" id="mboxFilterMenu">
+          <button type="button" data-filter="unread"><i class="fas fa-circle-dot"></i> Само непрочетени</button>
+          <button type="button" data-filter="flagged"><i class="fas fa-flag"></i> Само важни</button>
+          <button type="button" data-filter="locked"><i class="fas fa-lock"></i> Само заключени</button>
+          <div class="sep"></div>
+          <button type="button" data-filter="clear"><i class="fas fa-eraser"></i> Изчисти филтрите</button>
+        </div>
+      </div>
+      <div class="mbox-menu-wrap">
+        <button class="mbox-tool-btn" type="button" data-mbox="ops"><i class="fas fa-ellipsis-h"></i> Операции</button>
+        <div class="mbox-menu" id="mboxOpsMenu">
+          <button type="button" data-op="read"><i class="fas fa-envelope-open"></i> Маркирай като прочетено</button>
+          <button type="button" data-op="unread"><i class="fas fa-envelope"></i> Маркирай като непрочетено</button>
+          <div class="sep"></div>
+          <button type="button" data-op="archive"><i class="fas fa-box-archive"></i> Премести в Архив</button>
+          <button type="button" data-op="inbox"><i class="fas fa-inbox"></i> Върни в Кутия</button>
+          <button type="button" data-op="folder"><i class="fas fa-folder-open"></i> Премести в папка…</button>
+          <div class="sep"></div>
+          <button type="button" data-op="flag"><i class="fas fa-star"></i> Маркирай като ВАЖНО</button>
+          <button type="button" data-op="unflag"><i class="far fa-star"></i> Премахни ВАЖНО</button>
+          <div class="sep"></div>
+          <button type="button" class="danger" data-op="delete"><i class="fas fa-trash"></i> Изтрий</button>
+        </div>
+      </div>
+    </div>
+    <div class="mbox-scroll">
+      <table class="mbox-table">
+        <colgroup>
+          <col style="width:40px">
+          <col style="width:162px">
+          <col>
+          <col style="width:160px">
+          <col style="width:146px">
+          <col style="width:88px">
+        </colgroup>
+        <thead><tr>
+          <th class="c"><input type="checkbox" class="mbox-cbx" id="mboxSelAll"></th>
+          <th>Автор</th>
+          <th>Тема</th>
+          <th>Последен подател</th>
+          <th>Участници</th>
+          <th>Дата</th>
+        </tr></thead>
+        <tbody id="mboxRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>`;
+}
+
+function msgFoldersHtml(me) {
+  const c = msgCounts(me);
+  const base = [
+    { key: 'inbox', icon: 'fa-inbox', label: 'Кутия', total: c.inbox, hot: c.unread },
+    { key: 'archive', icon: 'fa-box-archive', label: 'Архив', total: c.archive },
+    { key: 'important', icon: 'fa-star', label: 'ВАЖНО', total: c.important }
+  ];
+  let html = base.map(f => {
+    const n = f.hot ? f.hot : f.total;
+    return `<button type="button" class="mbox-folder${msgUI.folder === f.key ? ' active' : ''}" data-folder="${f.key}">
+      <i class="fas ${f.icon}"></i><span class="nm">${f.label}</span>
+      ${n ? `<span class="cnt${f.hot ? ' hot' : ''}">${n}</span>` : ''}
+    </button>`;
+  }).join('');
+  const custom = Object.entries(messageFolders || {}).map(([id, f]) => {
+    const n = c.folders[id] || 0;
+    return `<button type="button" class="mbox-folder${msgUI.folder === 'folder:' + id ? ' active' : ''}" data-folder="folder:${escapeHtml(id)}">
+      <i class="fas fa-folder"></i><span class="nm">${escapeHtml(f.name || 'Папка')}</span>
+      ${n ? `<span class="cnt">${n}</span>` : ''}
+      <span class="del-folder" data-del-folder="${escapeHtml(id)}" title="Изтрий папката"><i class="fas fa-times"></i></span>
+    </button>`;
+  }).join('');
+  return html + (custom ? `<div class="mbox-side-title" style="padding-top:12px;">Мои папки</div>${custom}` : '');
+}
+
+function msgDateHtml(ts) {
+  if (!ts) return '<span class="mbox-date">—</span>';
+  const d = new Date(ts);
+  const p2 = (n) => String(n).padStart(2, '0');
+  return `<span class="mbox-date">${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}</span><span class="mbox-time">${p2(d.getHours())}:${p2(d.getMinutes())}</span>`;
+}
+
+function msgRowsHtml(me) {
+  const list = msgVisibleThreads(me);
+  if (!list.length) {
+    const label = msgUI.search ? 'Няма намерени съобщения' : 'Няма съобщения в тази папка';
+    return `<tr><td colspan="6"><div class="mbox-empty"><i class="fas fa-inbox"></i>${label}</div></td></tr>`;
+  }
+  return list.map(t => {
+    const p = (t.participants || {})[me.id] || {};
+    const msgs = msgMsgs(t);
+    const last = msgs.length ? msgs[msgs.length - 1] : {};
+    const author = (t.participants || {})[t.createdBy] || {};
+    const unread = msgUnread(t) > 0;
+    const names = Object.entries(t.participants || {}).map(([id, pp]) => ({ id, name: (pp && pp.name) || '—' }));
+    const shown = names.slice(0, 2).map(n => `<span class="pn">${escapeHtml(n.name)}</span>`).join('');
+    const more = names.length > 2 ? `<span class="more">+${names.length - 2}</span>` : '';
+    const flag = (p.important || t.red) ? '<i class="fas fa-flag mbox-flag" title="Важно"></i>' : '';
+    const lock = t.locked ? '<i class="fas fa-lock mbox-lock" title="Отговорите са забранени"></i>' : '';
+    return `<tr class="mbox-row${unread ? ' unread' : ''}${(p.important || t.red) ? ' flagged' : ''}" data-thread="${escapeHtml(t.id)}">
+      <td class="c"><input type="checkbox" class="mbox-cbx mbox-sel" data-thread="${escapeHtml(t.id)}"${msgUI.selected.has(t.id) ? ' checked' : ''}></td>
+      <td class="td-author"><div class="mbox-author"><div class="mbox-av${author.type === 'patient' ? ' pat' : ''}">${escapeHtml(getUserInitials(author.name))}</div><span class="nm">${escapeHtml(author.name || '—')}</span></div></td>
+      <td><div class="mbox-subj">${flag}${lock}<span class="txt">${escapeHtml(t.subject || '(без тема)')}</span></div></td>
+      <td class="td-last"><div class="mbox-last">${escapeHtml(last.name || '—')}</div></td>
+      <td class="td-parts"><div class="mbox-parts">${shown}${more}</div></td>
+      <td class="td-date">${msgDateHtml(t.lastAt || t.createdAt)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function msgRefreshInbox() {
+  const me = msgMe(); if (!me) return;
+  const fEl = $('mboxFolders'); if (fEl) fEl.innerHTML = msgFoldersHtml(me);
+  const rEl = $('mboxRows'); if (rEl) rEl.innerHTML = msgRowsHtml(me);
+  const all = $('mboxSelAll'); if (all) all.checked = false;
+}
+
+function msgCloseMenus() {
+  ['mboxOpsMenu', 'mboxFilterMenu'].forEach(id => { const el = $(id); if (el) el.classList.remove('open'); });
+}
+
+function msgBindInboxShell() {
+  const root = $('msgModuleRoot'); if (!root) return;
+  // Делегираните слушатели се закачат на ПРЕСНИЯ контейнер (.mbox), а не на
+  // #msgModuleRoot — иначе при всяко пре-рендериране върху root се трупат
+  // дублирани слушатели и едно кликване задейства действието няколко пъти.
+  const host = root.firstElementChild;
+  if (!host) return;
+  const search = $('mboxSearch');
+  if (search) {
+    search.addEventListener('input', () => { msgUI.search = search.value; msgRefreshInbox(); });
+  }
+  const uf = $('mboxUserFilter');
+  if (uf) uf.addEventListener('change', () => { msgUI.userFilter = uf.value; msgRefreshInbox(); });
+
+  host.addEventListener('click', (e) => {
+    const foldBtn = e.target.closest('[data-folder]');
+    if (foldBtn && !e.target.closest('[data-del-folder]')) {
+      msgUI.folder = foldBtn.dataset.folder; msgUI.selected.clear(); msgRefreshInbox(); return;
+    }
+    const delFolder = e.target.closest('[data-del-folder]');
+    if (delFolder) { e.stopPropagation(); msgDeleteFolder(delFolder.dataset.delFolder); return; }
+
+    const newFolderBtn = e.target.closest('[data-mbox="new-folder"]');
+    if (newFolderBtn) { msgNewFolder(); return; }
+
+    const filterBtn = e.target.closest('[data-mbox="filters"]');
+    if (filterBtn) { const m = $('mboxFilterMenu'); const was = m && m.classList.contains('open'); msgCloseMenus(); if (m && !was) m.classList.add('open'); return; }
+    const opsBtn = e.target.closest('[data-mbox="ops"]');
+    if (opsBtn) { const m = $('mboxOpsMenu'); const was = m && m.classList.contains('open'); msgCloseMenus(); if (m && !was) m.classList.add('open'); return; }
+
+    const fItem = e.target.closest('[data-filter]');
+    if (fItem) {
+      const k = fItem.dataset.filter;
+      if (k === 'clear') msgUI.filters = { unread: false, flagged: false, locked: false };
+      else msgUI.filters[k] = !msgUI.filters[k];
+      msgCloseMenus(); msgRefreshInbox(); return;
+    }
+
+    const op = e.target.closest('[data-op]');
+    if (op) { msgCloseMenus(); msgRunOp(op.dataset.op); return; }
+
+    if (e.target.closest('.mbox-menu')) return;
+    if (!e.target.closest('.mbox-menu-wrap')) msgCloseMenus();
+
+    const cb = e.target.closest('.mbox-sel');
+    if (cb) {
+      e.stopPropagation();
+      if (cb.checked) msgUI.selected.add(cb.dataset.thread); else msgUI.selected.delete(cb.dataset.thread);
+      return;
+    }
+    if (e.target.id === 'mboxSelAll') {
+      const boxes = host.querySelectorAll('.mbox-sel');
+      Array.prototype.forEach.call(boxes, b => { b.checked = e.target.checked; if (e.target.checked) msgUI.selected.add(b.dataset.thread); else msgUI.selected.delete(b.dataset.thread); });
+      return;
+    }
+    const row = e.target.closest('.mbox-row');
+    if (row) msgOpenThread(row.dataset.thread);
+  });
+}
+
+function msgSelectedIds() {
+  // Връщаме САМО изрично отметнатите редове. Преди тук имаше fallback към „всички
+  // видими", което при празна селекция изпълняваше операцията (вкл. изтриване)
+  // върху целия списък — твърде опасно за едно кликване.
+  return Array.from(msgUI.selected);
+}
+
+async function msgRunOp(op) {
+  const me = msgMe(); if (!me) return;
+  const ids = msgSelectedIds();
+  if (!ids.length) { showToast('Отметнете поне едно съобщение.', 'error'); return; }
+  const now = Date.now();
+  const updates = {};
+  try {
+    if (op === 'read') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/lastReadAt`] = now; });
+    else if (op === 'unread') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/lastReadAt`] = 0; });
+    else if (op === 'archive') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/archived`] = true; });
+    else if (op === 'inbox') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/archived`] = false; updates[`messageThreads/${id}/participants/${me.id}/folderId`] = null; });
+    else if (op === 'flag') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/important`] = true; });
+    else if (op === 'unflag') ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/important`] = false; });
+    else if (op === 'folder') {
+      const fid = await msgPickFolder();
+      if (!fid) return;
+      ids.forEach(id => { updates[`messageThreads/${id}/participants/${me.id}/folderId`] = fid; updates[`messageThreads/${id}/participants/${me.id}/archived`] = false; });
+    } else if (op === 'delete') {
+      if (!confirm(ids.length === 1 ? 'Да изтрия ли това съобщение?' : `Да изтрия ли ${ids.length} съобщения?`)) return;
+      for (const id of ids) {
+        const t = messageThreads[id];
+        const others = Object.keys((t && t.participants) || {}).filter(u => u !== me.id);
+        if (!others.length) { await remove(clinicRef('messageThreads/' + id)); continue; }
+        updates[`messageThreads/${id}/participants/${me.id}`] = null;
+      }
+    }
+    if (Object.keys(updates).length) await update(clinicRef(), updates);
+    msgUI.selected.clear();
+    showToast('Готово.', 'success');
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+function msgNewFolder() {
+  const name = prompt('Име на новата папка:');
+  if (!name || !name.trim()) return;
+  msgSetFolder(push(ref(db, clinicPath('messageFolders'))).key, name.trim());
+}
+
+async function msgSetFolder(id, name) {
+  try {
+    await set(ref(db, clinicPath('messageFolders/' + id)), { name: name, createdBy: msgMe().id, createdAt: Date.now() });
+    showToast('Папката е създадена.', 'success');
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+async function msgDeleteFolder(id) {
+  if (!confirm('Да изтрия ли папката? Съобщенията в нея се връщат в Кутия.')) return;
+  try {
+    const updates = {};
+    Object.entries(messageThreads || {}).forEach(([tid, t]) => {
+      const p = ((t && t.participants) || {})[msgMe().id];
+      if (p && p.folderId === id) updates[`messageThreads/${tid}/participants/${msgMe().id}/folderId`] = null;
+    });
+    if (Object.keys(updates).length) await update(clinicRef(), updates);
+    await remove(ref(db, clinicPath('messageFolders/' + id)));
+    if (msgUI.folder === 'folder:' + id) msgUI.folder = 'inbox';
+    showToast('Папката е изтрита.', 'success');
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+function msgPickFolder() {
+  const list = Object.entries(messageFolders || {});
+  if (!list.length) { msgNewFolder(); return Promise.resolve(null); }
+  const names = list.map(([id, f], i) => `${i + 1}. ${f.name}`).join('\n');
+  const ans = prompt('Изберете папка (номер):\n' + names);
+  const idx = parseInt(ans, 10) - 1;
+  if (isNaN(idx) || !list[idx]) return Promise.resolve(null);
+  return Promise.resolve(list[idx][0]);
+}
+
+// ── Композер ────────────────────────────────────────────────────────────
+function msgOpenCompose() {
+  msgUI.view = 'compose';
+  msgUI.shellBuilt = false;
+  msgUI.compose = { recipients: [], subject: '', locked: false, hideParticipants: false, red: false, html: '' };
+  msgRenderCompose();
+}
+
+function msgRenderCompose() {
+  const root = $('msgModuleRoot'); if (!root) return;
+  msgSyncHeader();
+  const c = msgUI.compose || { recipients: [], subject: '', locked: false, hideParticipants: false, red: false, html: '' };
+  root.innerHTML = `<div class="mbox-compose">
+  <div class="mbox-cmp-row">
+    <div class="mbox-cmp-lbl">До</div>
+    <div class="mbox-cmp-field">
+      <div class="mbox-suggest">
+        <div class="mbox-chips" id="msgChips">
+          ${c.recipients.map(r => `<span class="chip${r.type === 'patient' ? ' pat' : ''}"><span class="nm">${escapeHtml(r.name)}</span><button type="button" data-unpick="${escapeHtml(r.id)}" title="Премахни"><i class="fas fa-times"></i></button></span>`).join('')}
+          <input type="text" id="msgChipInput" placeholder="Търсене на потребител..." autocomplete="off">
+        </div>
+        <div class="mbox-suggest-list" id="msgSuggest"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mbox-cmp-row">
+    <div class="mbox-cmp-lbl">Тема</div>
+    <div class="mbox-cmp-field"><input class="mbox-input" id="msgSubject" maxlength="200" placeholder="Тема на съобщението" value="${escapeHtml(c.subject)}"></div>
+  </div>
+  <div class="mbox-toggles">
+    <div class="mbox-toggle">
+      <div class="mbox-toggle-lbl"><i class="fas fa-lock"></i><span>Забрани отговори<small>Само създателят ще може да пише в дискусията</small></span></div>
+      <div class="pill-group" data-pill="locked"><button type="button" data-val="0" class="${c.locked ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${c.locked ? 'on' : ''}">ДА</button></div>
+    </div>
+    <div class="mbox-toggle">
+      <div class="mbox-toggle-lbl"><i class="fas fa-user-secret"></i><span>Скрий участници<small>Останалите няма да виждат кой е в дискусията</small></span></div>
+      <div class="pill-group" data-pill="hideParticipants"><button type="button" data-val="0" class="${c.hideParticipants ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${c.hideParticipants ? 'on' : ''}">ДА</button></div>
+    </div>
+    <div class="mbox-toggle">
+      <div class="mbox-toggle-lbl"><i class="fas fa-flag"></i><span>Маркирай като червена<small>Ще се показва с червен флаг за всички участници</small></span></div>
+      <div class="pill-group" data-pill="red"><button type="button" data-val="0" class="${c.red ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${c.red ? 'on red' : ''}">ДА</button></div>
+    </div>
+  </div>
+  <div class="mbox-editor-wrap">
+    <div class="mbox-ed-tools">
+      <button type="button" data-cmd="bold" title="Полудебел"><i class="fas fa-bold"></i></button>
+      <button type="button" data-cmd="italic" title="Курсив"><i class="fas fa-italic"></i></button>
+      <button type="button" data-cmd="underline" title="Подчертан"><i class="fas fa-underline"></i></button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="insertUnorderedList" title="Списък"><i class="fas fa-list-ul"></i></button>
+      <button type="button" data-cmd="insertOrderedList" title="Номериран списък"><i class="fas fa-list-ol"></i></button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="outdent" title="Намали отстъпа"><i class="fas fa-outdent"></i></button>
+      <button type="button" data-cmd="indent" title="Увеличи отстъпа"><i class="fas fa-indent"></i></button>
+      <span class="sep"></span>
+      <input type="color" id="msgColor" value="#1e4a78" title="Цвят на текста">
+      <button type="button" id="msgLinkBtn" title="Връзка"><i class="fas fa-link"></i></button>
+    </div>
+    <div class="mbox-editor" id="msgEditor" contenteditable="true" data-ph="Напишете съобщението..."></div>
+    <div class="mbox-counter" id="msgCounter">0 / ${MSG_MAX_CHARS} · Форматирането на текста оказва влияние на използвания брой символи!</div>
+  </div>
+  <div class="mbox-cmp-foot">
+    <button class="btn btn-outline btn-sm" type="button" id="msgCancelBtn"><i class="fas fa-arrow-left"></i> Назад</button>
+    <button class="mbox-icon-btn" type="button" id="msgFontBtn" title="Размер на шрифта">A</button>
+    <button class="mbox-icon-btn" type="button" id="msgAttachBtn" title="Прикачи файл"><i class="fas fa-paperclip"></i></button>
+    <div class="spacer"></div>
+    <button class="btn btn-outline btn-sm" type="button" id="msgPreviewBtn"><i class="fas fa-eye"></i> Преглед</button>
+    <button class="btn btn-sm" type="button" id="msgSendBtn"><i class="fas fa-paper-plane"></i> Изпрати</button>
+  </div>
+</div>`;
+  msgBindCompose();
+}
+
+function msgBindCompose() {
+  const me = msgMe(); if (!me) return;
+  const chips = $('msgChips');
+  const input = $('msgChipInput');
+  const suggest = $('msgSuggest');
+  const editor = $('msgEditor');
+  const counter = $('msgCounter');
+
+  function refreshChips() {
+    const c = msgUI.compose;
+    chips.innerHTML = c.recipients.map(r => `<span class="chip${r.type === 'patient' ? ' pat' : ''}"><span class="nm">${escapeHtml(r.name)}</span><button type="button" data-unpick="${escapeHtml(r.id)}" title="Премахни"><i class="fas fa-times"></i></button></span>`).join('') + '<input type="text" id="msgChipInput" placeholder="Търсене на потребител..." autocomplete="off">';
+    const ni = $('msgChipInput');
+    ni.addEventListener('input', onInput);
+    ni.addEventListener('keydown', onKey);
+    ni.focus();
+  }
+
+  function onInput() {
+    const q = input.value.trim().toLowerCase();
+    const c = msgUI.compose;
+    const taken = new Set(c.recipients.map(r => r.id));
+    let list = msgRecipients().filter(r => !taken.has(r.id));
+    if (q) list = list.filter(r => r.name.toLowerCase().indexOf(q) >= 0);
+    if (!list.length) { suggest.classList.remove('open'); suggest.innerHTML = ''; return; }
+    suggest.innerHTML = list.slice(0, 40).map(r => `<button type="button" data-pick="${escapeHtml(r.id)}"><span class="mbox-av${r.type === 'patient' ? ' pat' : ''}" style="width:22px;height:22px;font-size:0.58rem;">${escapeHtml(getUserInitials(r.name))}</span>${escapeHtml(r.name)}<span class="typ">${r.type === 'patient' ? 'пациент' : 'служител'}</span></button>`).join('');
+    suggest.classList.add('open');
+  }
+
+  function onKey(e) {
+    if (e.key === 'Enter') { e.preventDefault(); const first = suggest.querySelector('[data-pick]'); if (first) first.click(); }
+    else if (e.key === 'Backspace' && !input.value && msgUI.compose.recipients.length) {
+      msgUI.compose.recipients.pop(); refreshChips();
+    } else if (e.key === 'Escape') { suggest.classList.remove('open'); }
+  }
+
+  input.addEventListener('input', onInput);
+  input.addEventListener('keydown', onKey);
+  input.addEventListener('focus', () => { chips.classList.add('focus'); onInput(); });
+  input.addEventListener('blur', () => { chips.classList.remove('focus'); setTimeout(() => suggest.classList.remove('open'), 150); });
+
+  chips.addEventListener('click', (e) => {
+    const unpick = e.target.closest('[data-unpick]');
+    if (unpick) {
+      msgUI.compose.recipients = msgUI.compose.recipients.filter(r => r.id !== unpick.dataset.unpick);
+      refreshChips();
+      return;
+    }
+    if (e.target === chips) { const ni = $('msgChipInput'); if (ni) ni.focus(); }
+  });
+
+  suggest.addEventListener('mousedown', (e) => {
+    const pick = e.target.closest('[data-pick]');
+    if (!pick) return;
+    e.preventDefault();
+    const r = msgRecipients().find(x => x.id === pick.dataset.pick);
+    if (r && !msgUI.compose.recipients.some(x => x.id === r.id)) msgUI.compose.recipients.push(r);
+    refreshChips();
+    suggest.classList.remove('open');
+  });
+
+  $('msgSubject').addEventListener('input', (e) => { msgUI.compose.subject = e.target.value; });
+
+  document.querySelectorAll('[data-pill]').forEach(group => {
+    group.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-val]');
+      if (!b) return;
+      const key = group.dataset.pill;
+      const val = b.dataset.val === '1';
+      msgUI.compose[key] = val;
+      Array.prototype.forEach.call(group.querySelectorAll('[data-val]'), btn => {
+        const on = (btn.dataset.val === '1') === val;
+        btn.className = on ? (btn.dataset.val === '1' ? (key === 'red' ? 'on red' : 'on') : 'on no') : '';
+      });
+    });
+  });
+
+  document.querySelectorAll('.mbox-ed-tools [data-cmd]').forEach(btn => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      editor.focus();
+      document.execCommand(btn.dataset.cmd, false, null);
+      msgUpdateCounter();
+    });
+  });
+
+  $('msgColor').addEventListener('input', (e) => {
+    editor.focus();
+    document.execCommand('foreColor', false, e.target.value);
+  });
+
+  $('msgLinkBtn').addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const url = prompt('Адрес на връзката (https://...):', 'https://');
+    if (!url || !/^https?:\/\//i.test(url)) return;
+    editor.focus();
+    document.execCommand('createLink', false, url);
+  });
+
+  const sizes = [3, 4, 5, 2];
+  let sizeIdx = 0;
+  $('msgFontBtn').addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    editor.focus();
+    document.execCommand('fontSize', false, String(sizes[sizeIdx % sizes.length]));
+    sizeIdx++;
+  });
+
+  $('msgAttachBtn').addEventListener('click', () => {
+    showToast('Прикачването на файлове още не е налично. Поставете линк към файла с бутона за връзка.', 'info');
+  });
+
+  function msgUpdateCounter() {
+    const len = (editor.textContent || '').length;
+    counter.textContent = len + ' / ' + MSG_MAX_CHARS + ' · Форматирането на текста оказва влияние на използвания брой символи!';
+    counter.className = 'mbox-counter' + (len > MSG_MAX_CHARS ? ' over' : (len > MSG_MAX_CHARS * 0.9 ? ' warn' : ''));
+  }
+  editor.addEventListener('input', () => { msgUI.compose.html = editor.innerHTML; msgUpdateCounter(); });
+
+  if (msgUI.compose.html) { editor.innerHTML = msgUI.compose.html; }
+  msgUpdateCounter();
+
+  $('msgCancelBtn').addEventListener('click', () => {
+    msgUI.compose.html = editor.innerHTML;
+    msgUI.view = 'inbox'; msgUI.shellBuilt = false; msgRenderInbox(true);
+  });
+
+  $('msgPreviewBtn').addEventListener('click', () => {
+    msgUI.compose.html = editor.innerHTML;
+    msgShowPreview(msgSanitize(editor.innerHTML));
+  });
+
+  $('msgSendBtn').addEventListener('click', () => {
+    msgUI.compose.html = editor.innerHTML;
+    msgSendMessage();
+  });
+}
+
+function msgShowPreview(html) {
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay active';
+  ov.innerHTML = `<div class="modal" style="max-width:640px; text-align:left;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid #edf2f8; padding-bottom:0.8rem;">
+      <h3 style="margin:0; color:#0b2b4f;"><i class="fas fa-eye"></i> Преглед</h3>
+      <button type="button" data-close style="background:none; border:none; cursor:pointer; font-size:1.1rem; color:#7f95b0;"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="font-size:0.9rem; line-height:1.55; color:#22384f; max-height:60vh; overflow-y:auto;">${html || '<em style="color:#8aa0b8;">(празно съобщение)</em>'}</div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close]')) ov.remove(); });
+}
+
+async function msgSendMessage() {
+  const me = msgMe(); const c = msgUI.compose;
+  if (!c) return;
+  if (!c.recipients.length) { showToast('Изберете поне един получател.', 'error'); return; }
+  if (!(c.subject || '').trim()) { showToast('Въведете тема на съобщението.', 'error'); return; }
+  const html = msgSanitize(c.html || '');
+  const plain = msgPlain(html).trim();
+  if (!plain) { showToast('Напишете съобщение.', 'error'); return; }
+  if (plain.length > MSG_MAX_CHARS) { showToast('Съобщението е твърде дълго.', 'error'); return; }
+
+  const btn = $('msgSendBtn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Изпращане...'; }
+  try {
+    const now = Date.now();
+    const newRef = push(ref(db, clinicPath('messageThreads')));
+    const tid = newRef.key;
+    const participants = {};
+    participants[me.id] = { name: me.name, type: me.type, role: 'creator', joinedAt: now, lastReadAt: now };
+    c.recipients.forEach(r => {
+      participants[r.id] = { name: r.name, type: r.type, role: 'member', joinedAt: now, lastReadAt: 0 };
+    });
+    const payload = {
+      subject: c.subject.trim(),
+      createdBy: me.id,
+      createdAt: now,
+      lastAt: now,
+      lastUserId: me.id,
+      locked: !!c.locked,
+      hideParticipants: !!c.hideParticipants,
+      red: !!c.red,
+      participants: participants,
+      messages: { m0: { userId: me.id, name: me.name, type: me.type, body: html, createdAt: now } }
+    };
+    await set(newRef, payload);
+    // Известие за получателите (съществуващият механизъм на модула Известия).
+    const notifUpdates = {};
+    c.recipients.forEach(r => {
+      const nid = push(ref(db, clinicPath('notifications'))).key;
+      notifUpdates[`notifications/${nid}`] = {
+        userId: r.id, type: 'message', title: 'Ново съобщение',
+        text: me.name + ': ' + c.subject.trim(), link: 'messages', read: false, createdAt: now
+      };
+    });
+    if (Object.keys(notifUpdates).length) { try { await update(clinicRef(), notifUpdates); } catch (e) { console.warn('notif', e); } }
+    showToast('Съобщението е изпратено.', 'success');
+    msgUI.view = 'thread'; msgUI.threadId = tid; msgUI.replyDraft = ''; msgUI.shellBuilt = false;
+    msgRenderThread();
+  } catch (err) {
+    showToast('Грешка: ' + err.message, 'error');
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Изпрати'; }
+  }
+}
+
+// ── Дискусия ────────────────────────────────────────────────────────────
+function msgOpenThread(tid) {
+  msgUI.view = 'thread';
+  msgUI.threadId = tid;
+  msgUI.replyDraft = '';
+  msgUI.participantsOpen = false;
+  msgUI.shellBuilt = false;
+  msgMarkRead(tid);
+  msgRenderThread();
+}
+
+async function msgMarkRead(tid) {
+  const me = msgMe(); if (!me || !tid) return;
+  try { await update(ref(db, clinicPath(`messageThreads/${tid}/participants/${me.id}`)), { lastReadAt: Date.now() }); }
+  catch (err) { console.warn('markRead', err); }
+}
+
+function msgRenderThread() {
+  const root = $('msgModuleRoot'); if (!root) return;
+  msgSyncHeader();
+  const me = msgMe(); if (!me) return;
+  const t = messageThreads[msgUI.threadId];
+  if (!t || !t.participants || !t.participants[me.id]) {
+    msgUI.view = 'inbox'; msgUI.shellBuilt = false; msgUI.threadId = null; msgRenderInbox(true); return;
+  }
+  const isCreator = msgIsCreator(t);
+  const canReply = msgCanReply(t);
+  const msgs = msgMsgs(t);
+  const parts = Object.entries(t.participants).map(([id, p]) => ({ id, name: (p && p.name) || '—', type: (p && p.type) || 'staff', role: (p && p.role) || 'member' }));
+  const showParts = !t.hideParticipants || isCreator;
+  const mine = t.participants[me.id] || {};
+
+  const badges = [];
+  if (t.red) badges.push('<span class="mbox-badge red"><i class="fas fa-flag"></i> ВАЖНО</span>');
+  if (mine.important) badges.push('<span class="mbox-badge"><i class="fas fa-star"></i> Отбелязано</span>');
+  if (t.locked) badges.push('<span class="mbox-badge lock"><i class="fas fa-lock"></i> Отговорите са забранени</span>');
+  if (t.hideParticipants) badges.push('<span class="mbox-badge"><i class="fas fa-user-secret"></i> Скрити участници</span>');
+
+  const bubbles = msgs.map(m => {
+    const isMine = m.userId === me.id;
+    return `<div class="bubble${m.type === 'patient' ? ' pat' : ''}${isMine ? ' mine' : ''}">
+      <div class="av">${escapeHtml(getUserInitials(m.name))}</div>
+      <div class="body">
+        <div class="meta"><span class="who">${escapeHtml(m.name || '—')}</span>
+          <span class="when"><i class="far fa-clock"></i> ${escapeHtml(formatTimeShort(m.createdAt))}</span>
+          <span class="when"><i class="far fa-calendar"></i> ${escapeHtml(m.createdAt ? new Date(m.createdAt).toLocaleDateString('bg-BG') : '')}</span>
+        </div>
+        <div class="text">${msgSanitize(m.body || '')}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const partsHtml = showParts ? `<div class="mbox-participants" id="mboxParts" style="${msgUI.participantsOpen ? '' : 'display:none;'}">
+    <h3>УЧАСТНИЦИ (${parts.length})</h3>
+    ${parts.map(p => `<div class="mbox-part${p.type === 'patient' ? ' pat' : ''}">
+      <div class="av">${escapeHtml(getUserInitials(p.name))}</div>
+      <span class="nm">${escapeHtml(p.name)}</span>
+      ${p.role === 'creator' ? '<span class="role">създател</span>' : ''}
+      ${(isCreator && p.id !== me.id) ? `<button type="button" class="hide-btn" data-remove-part="${escapeHtml(p.id)}">Скрий</button>` : ''}
+    </div>`).join('')}
+  </div>` : '';
+
+  root.innerHTML = `<div class="mbox-thread">
+  <div class="mbox-th-head">
+    <button class="mbox-tool-btn" type="button" data-th="back"><i class="fas fa-arrow-left"></i> Назад</button>
+    <div class="spacer"></div>
+    <button class="mbox-tool-btn" type="button" data-th="leave"><i class="fas fa-right-from-bracket"></i> Напусни</button>
+    ${showParts ? '<button class="mbox-tool-btn" type="button" data-th="parts"><i class="fas fa-users"></i> Участници</button>' : ''}
+    ${isCreator ? '<button class="mbox-tool-btn" type="button" data-th="settings"><i class="fas fa-cog"></i> Настройки</button>' : ''}
+    <button class="mbox-tool-btn" type="button" data-th="delete"><i class="fas fa-trash"></i> Изтрий</button>
+  </div>
+  <div class="mbox-th-title">
+    <h2>${escapeHtml(t.subject || '(без тема)')}</h2>
+    <div class="mbox-th-meta">${badges.join('')}<span><i class="far fa-comments"></i> ${msgs.length} съобщения</span></div>
+  </div>
+  <div class="mbox-th-body">${bubbles || '<div class="mbox-empty"><i class="fas fa-comments"></i>Няма съобщения</div>'}</div>
+  ${canReply ? '' : '<div style="padding:0 18px 16px;"><div class="mbox-notice"><i class="fas fa-lock"></i> Създателят на дискусията е забранил отговорите в нея.</div></div>'}
+  ${partsHtml}
+  ${canReply ? `<div class="mbox-reply">
+    <textarea id="msgReplyInput" placeholder="Напишете отговор...">${escapeHtml(msgUI.replyDraft || '')}</textarea>
+    <div class="mbox-reply-foot">
+      <span class="mbox-counter" style="padding:0;" id="msgReplyCounter"></span>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" type="button" id="msgReplySend"><i class="fas fa-paper-plane"></i> Изпрати</button>
+    </div>
+  </div>` : ''}
+</div>`;
+
+  msgBindThread();
+}
+
+function msgBindThread() {
+  const root = $('msgModuleRoot'); if (!root) return;
+  const t = messageThreads[msgUI.threadId];
+  if (!t) return;
+  const host = root.firstElementChild;
+  if (!host) return;
+
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-th]');
+    if (b) {
+      const a = b.dataset.th;
+      if (a === 'back') { msgUI.view = 'inbox'; msgUI.threadId = null; msgUI.shellBuilt = false; msgRenderInbox(true); }
+      else if (a === 'leave') msgLeaveThread();
+      else if (a === 'parts') { msgUI.participantsOpen = !msgUI.participantsOpen; const el = $('mboxParts'); if (el) el.style.display = msgUI.participantsOpen ? '' : 'none'; }
+      else if (a === 'settings') msgOpenSettings();
+      else if (a === 'delete') msgDeleteThread();
+      return;
+    }
+    const rp = e.target.closest('[data-remove-part]');
+    if (rp) { msgRemoveParticipant(rp.dataset.removePart); return; }
+  });
+
+  const inp = $('msgReplyInput');
+  if (inp) {
+    const send = () => msgSendReply();
+    const sendBtn = $('msgReplySend');
+    if (sendBtn) sendBtn.addEventListener('click', send);
+    inp.addEventListener('input', () => {
+      msgUI.replyDraft = inp.value;
+      const cEl = $('msgReplyCounter');
+      if (cEl) cEl.textContent = inp.value.length + ' / ' + MSG_MAX_CHARS;
+    });
+    inp.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); send(); }
+    });
+    const cEl = $('msgReplyCounter');
+    if (cEl) cEl.textContent = (inp.value || '').length + ' / ' + MSG_MAX_CHARS;
+  }
+}
+
+async function msgSendReply() {
+  const me = msgMe(); const tid = msgUI.threadId;
+  const t = messageThreads[tid];
+  if (!t || !me) return;
+  if (!msgCanReply(t)) { showToast('Отговорите са забранени в тази дискусия.', 'error'); return; }
+  const inp = $('msgReplyInput');
+  const text = inp ? inp.value.trim() : '';
+  if (!text) { showToast('Напишете отговор.', 'error'); return; }
+  if (text.length > MSG_MAX_CHARS) { showToast('Отговорът е твърде дълъг.', 'error'); return; }
+  const now = Date.now();
+  try {
+    const mref = push(ref(db, clinicPath(`messageThreads/${tid}/messages`)));
+    const updates = {};
+    updates[`messageThreads/${tid}/messages/${mref.key}`] = { userId: me.id, name: me.name, type: me.type, body: msgSanitize('<p>' + escapeHtml(text).replace(/\n/g, '<br>') + '</p>'), createdAt: now };
+    updates[`messageThreads/${tid}/lastAt`] = now;
+    updates[`messageThreads/${tid}/lastUserId`] = me.id;
+    updates[`messageThreads/${tid}/participants/${me.id}/lastReadAt`] = now;
+    Object.keys(t.participants || {}).forEach(uid => {
+      if (uid === me.id) return;
+      const nid = push(ref(db, clinicPath('notifications'))).key;
+      updates[`notifications/${nid}`] = { userId: uid, type: 'message', title: 'Нов отговор', text: me.name + ': ' + (t.subject || ''), link: 'messages', read: false, createdAt: now };
+    });
+    await update(clinicRef(), updates);
+    msgUI.replyDraft = '';
+    if (inp) inp.value = '';
+    const cEl = $('msgReplyCounter'); if (cEl) cEl.textContent = '0 / ' + MSG_MAX_CHARS;
+    showToast('Отговорът е изпратен.', 'success');
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+async function msgLeaveThread() {
+  const me = msgMe(); const tid = msgUI.threadId;
+  if (!me || !tid) return;
+  const t = messageThreads[tid];
+  if (msgIsCreator(t)) { showToast('Създателят не може да напусне дискусията. Използвайте „Изтрий“.', 'error'); return; }
+  if (!confirm('Да напуснете ли дискусията?')) return;
+  try {
+    await remove(ref(db, clinicPath(`messageThreads/${tid}/participants/${me.id}`)));
+    showToast('Напуснахте дискусията.', 'success');
+    msgUI.view = 'inbox'; msgUI.threadId = null; msgUI.shellBuilt = false; msgRenderInbox(true);
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+async function msgDeleteThread() {
+  const me = msgMe(); const tid = msgUI.threadId;
+  if (!me || !tid) return;
+  if (!confirm('Да изтриете ли тази дискусия?')) return;
+  const t = messageThreads[tid];
+  const others = Object.keys((t && t.participants) || {}).filter(u => u !== me.id);
+  try {
+    if (!others.length) await remove(clinicRef('messageThreads/' + tid));
+    else await remove(ref(db, clinicPath(`messageThreads/${tid}/participants/${me.id}`)));
+    showToast('Дискусията е изтрита.', 'success');
+    msgUI.view = 'inbox'; msgUI.threadId = null; msgUI.shellBuilt = false; msgRenderInbox(true);
+  } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+async function msgRemoveParticipant(uid) {
+  const tid = msgUI.threadId;
+  if (!tid) return;
+  if (!confirm('Да скрия ли този участник от дискусията?')) return;
+  try { await remove(ref(db, clinicPath(`messageThreads/${tid}/participants/${uid}`))); showToast('Участникът е премахнат.', 'success'); }
+  catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+}
+
+function msgOpenSettings() {
+  const tid = msgUI.threadId;
+  const t = messageThreads[tid];
+  const me = msgMe();
+  if (!t || !me) return;
+  const mine = t.participants[me.id] || {};
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay active';
+  ov.innerHTML = `<div class="modal" style="max-width:460px; text-align:left;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid #edf2f8; padding-bottom:0.8rem;">
+      <h3 style="margin:0; color:#0b2b4f;"><i class="fas fa-cog"></i> Настройки на дискусията</h3>
+      <button type="button" data-close style="background:none; border:none; cursor:pointer; font-size:1.1rem; color:#7f95b0;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbox-toggles" style="padding:0; background:transparent; border:0;">
+      <div class="mbox-toggle">
+        <div class="mbox-toggle-lbl"><i class="fas fa-lock"></i><span>Забрани отговори<small>Само вие ще можете да пишете</small></span></div>
+        <div class="pill-group" data-set="locked"><button type="button" data-val="0" class="${t.locked ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${t.locked ? 'on' : ''}">ДА</button></div>
+      </div>
+      <div class="mbox-toggle">
+        <div class="mbox-toggle-lbl"><i class="fas fa-user-secret"></i><span>Скрий участници<small>Само вие виждате списъка</small></span></div>
+        <div class="pill-group" data-set="hideParticipants"><button type="button" data-val="0" class="${t.hideParticipants ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${t.hideParticipants ? 'on' : ''}">ДА</button></div>
+      </div>
+      <div class="mbox-toggle">
+        <div class="mbox-toggle-lbl"><i class="fas fa-flag"></i><span>Маркирай като червена<small>Видимо за всички участници</small></span></div>
+        <div class="pill-group" data-set="red"><button type="button" data-val="0" class="${t.red ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${t.red ? 'on red' : ''}">ДА</button></div>
+      </div>
+      <div class="mbox-toggle">
+        <div class="mbox-toggle-lbl"><i class="fas fa-star"></i><span>Само за мен: ВАЖНО<small>Показва се в папка ВАЖНО</small></span></div>
+        <div class="pill-group" data-set="important"><button type="button" data-val="0" class="${mine.important ? '' : 'on no'}">НЕ</button><button type="button" data-val="1" class="${mine.important ? 'on' : ''}">ДА</button></div>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', async (e) => {
+    if (e.target === ov || e.target.closest('[data-close]')) { ov.remove(); msgRenderThread(); return; }
+    const b = e.target.closest('[data-val]');
+    const group = e.target.closest('[data-set]');
+    if (!b || !group) return;
+    const key = group.dataset.set;
+    const val = b.dataset.val === '1';
+    Array.prototype.forEach.call(group.querySelectorAll('[data-val]'), btn => {
+      const on = (btn.dataset.val === '1') === val;
+      btn.className = on ? (btn.dataset.val === '1' ? (key === 'red' ? 'on red' : 'on') : 'on no') : '';
+    });
+    try {
+      if (key === 'important') await update(ref(db, clinicPath(`messageThreads/${tid}/participants/${me.id}`)), { important: val });
+      else await update(ref(db, clinicPath('messageThreads/' + tid)), { [key]: val });
+      showToast('Настройката е запазена.', 'success');
+    } catch (err) { showToast('Грешка: ' + err.message, 'error'); }
+  });
+}
+
+function msgUpdateBadge() {
+  if (!currentUser) return;
+  const me = msgMe(); if (!me) return;
+  const n = msgThreadsForMe().reduce((s, t) => s + msgUnread(t), 0);
+  const el = $('messagesBadge');
+  if (!el) return;
+  if (n > 0) { el.textContent = n; el.style.display = 'flex'; } else { el.style.display = 'none'; }
 }
 
 // ==================== INIT ====================
